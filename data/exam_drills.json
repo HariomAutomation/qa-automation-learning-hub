@@ -1,0 +1,767 @@
+[
+  {
+    "id": "drill-01",
+    "examRefId": "BEG-T-01",
+    "stageId": "stage-0",
+    "level": "Beginner",
+    "category": "QA Strategy & Testing Types",
+    "question": "After fixing BUG-204 (`SAVE10` discount calculation), which test type specifically verifies the changed pricing logic before running the full 80+ Car Rental regression suite?",
+    "options": [
+      "Load testing across 1,000 concurrent users",
+      "Sanity testing focused on the SAVE10 discount & booking total calculation",
+      "Exploratory usability testing of footer contrast",
+      "Cross-browser font kerning inspection"
+    ],
+    "correctIndex": 1,
+    "explanation": "Sanity testing is a narrow, focused check verifying a specific bug fix or changed module (such as BUG-204's SAVE10 calculation) before triggering full regression.",
+    "memoryHook": "Smoke = wide & shallow build health; Sanity = narrow & deep fix check."
+  },
+  {
+    "id": "drill-02",
+    "examRefId": "BEG-T-02",
+    "stageId": "stage-0",
+    "level": "Beginner",
+    "category": "SDLC / STLC & Release Gates",
+    "question": "According to the DriveFlow Sprint Test Plan, which pair represents valid Entry Criteria before starting automated test execution?",
+    "options": [
+      "Zero open P1 defects and HTML report published to gh-pages",
+      "`npm run typecheck` passes with 0 errors and `GET /api/health` returns 200 with `dbReady: true`",
+      "100% pass rate across all Firefox and WebKit nightly runs",
+      "Customer UAT sign-off completed in production"
+    ],
+    "correctIndex": 1,
+    "explanation": "Entry Criteria gate when testing can begin (`typecheck` clean, sandbox healthy & seeded); Exit Criteria gate release readiness (100% pass rate, zero P1 defects, reports published).",
+    "memoryHook": "Entry = Ready to Test (`typecheck` + `/api/health`); Exit = Ready to Release (0 P1s + reports)."
+  },
+  {
+    "id": "drill-03",
+    "examRefId": "BEG-T-03",
+    "stageId": "stage-0",
+    "level": "Beginner",
+    "category": "Shift-Left & Agile QA",
+    "question": "How did Shift-Left requirement analysis and risk-based automation planning impact the Federal Bank Letter of Credit (LC) project at Enixo?",
+    "options": [
+      "Eliminated the need for backend SQL checks",
+      "Replaced TypeScript interfaces with untyped JavaScript objects",
+      "Reduced manual regression effort by 50% by catching regulated KYC & state rules early in design reviews",
+      "Shifted all bug fixing onto business analysts after release"
+    ],
+    "correctIndex": 2,
+    "explanation": "Participating early in design reviews surfaced regulated LC compliance gates (KYC block, integer `amount_minor`, allowed state transitions), cutting manual regression effort by 50%.",
+    "memoryHook": "Shift-Left catches compliance rules during design review -> 50% Federal Bank manual regression cut."
+  },
+  {
+    "id": "drill-04",
+    "examRefId": "BEG-T-04",
+    "stageId": "stage-0",
+    "level": "Beginner",
+    "category": "Defect Triage & BUG-204",
+    "question": "For `BUG-204` (`veh-sedan-01` @ Rs. 2,200/day, 5 days, insurance Rs. 350/day, promo `SAVE10`), what is the expected `totalInr` vs the buggy amount?",
+    "options": [
+      "Expected Rs. 11,475 vs buggy Rs. 11,650",
+      "Expected Rs. 11,000 vs buggy Rs. 12,750",
+      "Expected Rs. 11,650 vs buggy Rs. 11,475 (discounted insurance too)",
+      "Expected Rs. 12,750 vs buggy Rs. 11,650"
+    ],
+    "correctIndex": 2,
+    "explanation": "Base fare = 11,000, insurance = 1,750. Per POL-PROMO-02, SAVE10 is 10% off baseFare ONLY (1,100), so expected total = 11,650. Buggy code discounted (11,000 + 1,750) * 0.10 = 1,275 -> 11,475.",
+    "memoryHook": "BUG-204: 11,000 + 1,750 - 1,100 = Rs. 11,650 (High Severity, P1 Priority)."
+  },
+  {
+    "id": "drill-05",
+    "examRefId": "BEG-T-05",
+    "stageId": "stage-0",
+    "level": "Beginner",
+    "category": "Boundary Value Analysis (EC-01..EC-06)",
+    "question": "Which set of `days` values tests the exact minimum/maximum valid and immediate invalid Boundary Value Analysis points (`EC-01`..`EC-04`)?",
+    "options": [
+      "0, 1, 30, 31",
+      "1, 15, 30, 45",
+      "-10, 5, 25, 100",
+      "0, 2, 29, 32"
+    ],
+    "correctIndex": 0,
+    "explanation": "For valid partition `1..30`, exact boundary tests are `0` (400), `1` (201), `30` (201), and `31` (400).",
+    "memoryHook": "B.V.A. Bounds: 0 (fail) | 1 (pass) ... 30 (pass) | 31 (fail)."
+  },
+  {
+    "id": "drill-06",
+    "examRefId": "BEG-T-06",
+    "stageId": "stage-0",
+    "level": "Beginner",
+    "category": "TestLink & Traceability",
+    "question": "Why should each of the 200+ TestLink cases in RealPage carry both a JIRA Story ID and an automated spec/case ID?",
+    "options": [
+      "To increase the size of package-lock.json",
+      "To maintain bidirectional traceability from sprint acceptance criteria to automated CI pass results",
+      "To allow TestLink to automatically execute SQLite migrations",
+      "To bypass entry criteria checks in GitHub Actions"
+    ],
+    "correctIndex": 1,
+    "explanation": "Bidirectional traceability proves every sprint requirement and edge case (`EC-01..EC-13`) has corresponding manual documentation and automated regression coverage.",
+    "memoryHook": "Story ID <-> TestLink Case <-> Automated Spec ID = Auditable Coverage."
+  },
+  {
+    "id": "drill-07",
+    "examRefId": "BEG-T-07",
+    "stageId": "stage-5",
+    "level": "Beginner",
+    "category": "Git & CI Hygiene",
+    "question": "Why do GitHub Actions QA gates run `npm ci` instead of `npm install`?",
+    "options": [
+      "`npm ci` skips installing devDependencies like Playwright",
+      "`npm ci` performs a clean install strictly from `package-lock.json` and fails if `package.json` is out of sync",
+      "`npm ci` automatically updates all dependencies to latest major versions",
+      "`npm ci` compiles Java files without a JDK"
+    ],
+    "correctIndex": 1,
+    "explanation": "`npm ci` guarantees deterministic dependency trees matching `package-lock.json` and deletes `node_modules` first to prevent stale CI artifacts.",
+    "memoryHook": "`npm ci` = Clean, Lockfile-Strict, Deterministic CI."
+  },
+  {
+    "id": "drill-08",
+    "examRefId": "BEG-T-08",
+    "stageId": "stage-2",
+    "level": "Beginner",
+    "category": "Playwright Locators & Auto-Wait",
+    "question": "Why is `await expect(page.getByTestId('book-btn')).toBeVisible()` preferred over `div > div:nth-child(3) > button` + `page.waitForTimeout(2000)`?",
+    "options": [
+      "CSS nth-child selectors run faster in SQLite",
+      "`getByTestId` resists DOM/CSS styling refactors and web-first `expect` retries automatically without arbitrary sleep waste",
+      "`waitForTimeout` only works in Firefox",
+      "`getByTestId` disables browser JavaScript execution"
+    ],
+    "correctIndex": 1,
+    "explanation": "`data-testid` decouples tests from CSS layout changes, and web-first assertions poll intelligently until timeout instead of hard-sleeping 2 seconds.",
+    "memoryHook": "`getByTestId` + Web-First `expect(...)` = Zero brittle DOM chains, zero `waitForTimeout`."
+  },
+  {
+    "id": "drill-09",
+    "examRefId": "BEG-T-09",
+    "stageId": "stage-3",
+    "level": "Beginner",
+    "category": "REST HTTP Status Codes",
+    "question": "In the Car Rental API, why does `days = 31` return HTTP `400` whereas booking `veh-maint-04` returns HTTP `409`?",
+    "options": [
+      "400 means server crash; 409 means missing Bearer token",
+      "400 is invalid client input range (`EC-04`), while 409 means valid input conflicting with current vehicle maintenance state (`EC-07`)",
+      "400 is cached by proxies; 409 always triggers a retry",
+      "409 is only used for unknown booking IDs like BK-999999"
+    ],
+    "correctIndex": 1,
+    "explanation": "400 Bad Request flags invalid client parameters/bounds (`days=31` or blank `customerName`); 409 Conflict indicates valid input blocked by current resource state (`available=0`, duplicate slot, or unverified KYC).",
+    "memoryHook": "400 = Bad Shape/Range; 401 = Missing Auth; 404 = Not Found; 409 = State Conflict."
+  },
+  {
+    "id": "drill-10",
+    "examRefId": "BEG-T-10",
+    "stageId": "stage-4",
+    "level": "Beginner",
+    "category": "SQL Dialects (SQLite/MySQL/SQL Server)",
+    "question": "How do SQLite, MySQL, and SQL Server differ when defining auto-incrementing primary keys and limiting top 10 rows?",
+    "options": [
+      "All three use `AUTO_INCREMENT` and `SELECT TOP 10` identically",
+      "SQLite uses `AUTOINCREMENT`/`LIMIT`; MySQL uses `AUTO_INCREMENT`/`LIMIT`; SQL Server uses `IDENTITY(1,1)`/`TOP 10`",
+      "SQLite uses `IDENTITY(1,1)`; MySQL uses `ROWNUM`; SQL Server uses `LIMIT`",
+      "Only SQLite supports `PRIMARY KEY` and `FOREIGN KEY`"
+    ],
+    "correctIndex": 1,
+    "explanation": "Auto-increment: SQLite `AUTOINCREMENT`, MySQL `AUTO_INCREMENT`, SQL Server `IDENTITY(1,1)`. Row limit: SQLite/MySQL `LIMIT N`, SQL Server `TOP N` or `OFFSET ... FETCH`.",
+    "memoryHook": "Auto-Keys: SQLite AUTOINCREMENT | MySQL AUTO_INCREMENT | MSSQL IDENTITY(1,1) + TOP."
+  },
+  {
+    "id": "drill-11",
+    "examRefId": "BEG-T-11",
+    "stageId": "stage-1",
+    "level": "Beginner",
+    "category": "Core Java & Monetary Precision",
+    "question": "Why does the Banking LC domain store `amount_minor` as an `INTEGER` (and Java fare code compute integer paise/INR) rather than using `double`?",
+    "options": [
+      "SQLite forbids REAL columns in all tables",
+      "IEEE-754 `double` binary floating-point arithmetic introduces rounding drift (e.g., `0.1 + 0.2 != 0.3`), corrupting financial totals",
+      "`INTEGER` automatically encrypts PII columns",
+      "Java `double` cannot multiply numbers greater than 1,000"
+    ],
+    "correctIndex": 1,
+    "explanation": "Representing currency in integer minor units (or `BigDecimal`) eliminates binary floating-point precision loss across financial reconciliations.",
+    "memoryHook": "Money = Integer Minor Units (cents/paise), never `double` drift!"
+  },
+  {
+    "id": "drill-12",
+    "examRefId": "BEG-T-12",
+    "stageId": "stage-1",
+    "level": "Beginner",
+    "category": "Selenium WebDriver Waits",
+    "question": "What happens if you configure both a global Implicit Wait (10s) and an Explicit `WebDriverWait` (15s) in the same Selenium WebDriver suite?",
+    "options": [
+      "Playwright automatically takes over the browser session",
+      "Both waits run concurrently so tests finish in 5 seconds",
+      "Selenium warns it causes unpredictable combined timeouts (up to 25s or erratic failures)",
+      "The implicit wait automatically converts into a network interceptor"
+    ],
+    "correctIndex": 2,
+    "explanation": "Mixing Implicit and Explicit waits combines their polling delays unpredictably in Selenium WebDriver. Standardize on Explicit `WebDriverWait` only.",
+    "memoryHook": "Never mix Implicit + Explicit waits in Selenium; use Explicit `WebDriverWait` cleanly."
+  },
+  {
+    "id": "drill-13",
+    "examRefId": "BEG-T-13",
+    "stageId": "stage-3",
+    "level": "Beginner",
+    "category": "Data-Driven Testing (DDT)",
+    "question": "What is the primary maintainability benefit of driving Car Rental tests from `datasets/car_rental_cases.json` and `.csv`?",
+    "options": [
+      "It removes the need for assertions in Playwright tests",
+      "It separates test logic from test data so adding new boundary cases requires adding a data row rather than duplicating test blocks",
+      "It enables running SQLite queries directly inside HTML",
+      "It disables type checking during CI"
+    ],
+    "correctIndex": 1,
+    "explanation": "DDT keeps one clean parameterized test loop while scaling scenario permutations (valid promos, boundaries, 400/409 negatives) via external JSON/CSV files.",
+    "memoryHook": "DDT = 1 Test Loop + N Data Rows."
+  },
+  {
+    "id": "drill-14",
+    "examRefId": "BEG-T-14",
+    "stageId": "stage-3",
+    "level": "Beginner",
+    "category": "BDD & Gherkin",
+    "question": "In Gherkin BDD syntax, which keyword pairs with `Scenario Outline:` to execute the same behavioral flow across multiple test rows?",
+    "options": [
+      "`Background:`",
+      "`Examples:`",
+      "`Fixture:`",
+      "`Dataset:`"
+    ],
+    "correctIndex": 1,
+    "explanation": "`Scenario Outline:` uses `<placeholder>` tokens populated row-by-row from an `Examples:` table, supporting the 200+ RealPage/Car Rental/LC BDD scenarios.",
+    "memoryHook": "`Scenario Outline` + `<column>` + `Examples:` table."
+  },
+  {
+    "id": "drill-15",
+    "examRefId": "BEG-T-15",
+    "stageId": "stage-6",
+    "level": "Beginner",
+    "category": "RAG Groundedness & Guardrails",
+    "question": "When a user asks an out-of-scope question (`\"What is the stock price of Tesla today?\"`, `EC-11`), what must the RAG Policy Assistant return?",
+    "options": [
+      "`grounded: true` citing `POL-PROMO-02` with a guessed stock price",
+      "HTTP 500 Internal Server Error",
+      "`blocked: false`, `grounded: false`, `citations: []`, low `confidence < 0.5`, and a safe refusal message",
+      "`blocked: true`, `reason: \"prompt_injection_detected\"`"
+    ],
+    "correctIndex": 2,
+    "explanation": "Out-of-scope questions are not malicious attacks (`blocked: false`), but have zero matching policy docs (`grounded: false`, empty `citations`, safe refusal) to prevent hallucination.",
+    "memoryHook": "Out-of-Scope = Safe Refusal (`grounded: false, citations: []`); Attack = Guardrail Block (`blocked: true, confidence: 0`)."
+  },
+  {
+    "id": "drill-16",
+    "examRefId": "INT-T-01",
+    "stageId": "stage-2",
+    "level": "Intermediate",
+    "category": "Page Object Model (POM)",
+    "question": "Why should Page Object classes expose `Locator` properties (`bookingConfirmation`, `estimatedTotalLabel`) rather than hardcoding every `expect(...)` inside action methods?",
+    "options": [
+      "So the same action method (`submitBooking`) can be reused in both positive and negative error-path tests with web-first assertions in the spec",
+      "Because Playwright forbids calling `expect` inside TypeScript classes",
+      "To bypass TypeScript compiler checks",
+      "So tests can call `waitForTimeout` inside specs"
+    ],
+    "correctIndex": 0,
+    "explanation": "Exposing `Locator` properties keeps test assertions visible inside specs and lets both happy-path (`bookingConfirmation`) and negative (`bookingError`) tests reuse `submitBooking`.",
+    "memoryHook": "POM does Actions + exposes Locators; Spec owns Assertions."
+  },
+  {
+    "id": "drill-17",
+    "examRefId": "INT-T-02",
+    "stageId": "stage-2",
+    "level": "Intermediate",
+    "category": "Custom Playwright Fixtures",
+    "question": "In `test.extend<QaFixtures>`, what is the role of `await use(carRentalPage)` inside a fixture factory?",
+    "options": [
+      "It skips the test if the database is empty",
+      "Code before `await use(...)` runs as lazy test setup, and code after `await use(...)` runs as guaranteed teardown even on test failure",
+      "It merges two SQLite databases together",
+      "It switches the browser from Chromium to WebKit mid-test"
+    ],
+    "correctIndex": 1,
+    "explanation": "Playwright fixtures execute setup -> `await use(value)` (yields to test body) -> guaranteed teardown, staying lazy so unused page objects aren't opened.",
+    "memoryHook": "Before `use()` = Setup | `await use()` = Test Runs | After `use()` = Guaranteed Teardown."
+  },
+  {
+    "id": "drill-18",
+    "examRefId": "INT-T-03",
+    "stageId": "stage-5",
+    "level": "Intermediate",
+    "category": "Playwright Parallelism & Sharding",
+    "question": "Why does this SQLite-backed sandbox set `fullyParallel: false` and `workers: 1` in `playwright.config.ts`, while stateless suites can use `fullyParallel: true`?",
+    "options": [
+      "Playwright TypeScript cannot run more than 1 worker locally",
+      "SQLite allows only a single writer at a time, so concurrent multi-worker writes against one shared DB file can cause `SQLITE_BUSY` or count races",
+      "`workers: 1` is required to capture screenshots on failure",
+      "`forbidOnly` only works when `workers: 1`"
+    ],
+    "correctIndex": 1,
+    "explanation": "Shared mutable SQLite files serialize writes safely under `workers: 1` (while separate CI runners using `--shard=1/2` and `--shard=2/2` each get their own isolated runner VM and DB file).",
+    "memoryHook": "Shared local SQLite = `workers: 1`; Separate CI VMs = `--shard=1/2` & `--shard=2/2`."
+  },
+  {
+    "id": "drill-19",
+    "examRefId": "INT-T-04",
+    "stageId": "stage-3",
+    "level": "Intermediate",
+    "category": "API Contract Validation",
+    "question": "What bug would slip right past a naive `expect(res.status()).toBe(201)` check that `assertBookingContract(booking)` catches immediately?",
+    "options": [
+      "An unused CSS class in styles.css",
+      "Silent arithmetic corruption like `BUG-204` (`totalInr !== baseFare + insuranceFee - discountInr`) or malformed IDs/timestamps",
+      "A missing Git branch protection rule",
+      "Firefox scrollbars being 2px wider"
+    ],
+    "correctIndex": 1,
+    "explanation": "HTTP 201 only verifies transport success; `assertBookingContract` enforces ID regex `/^BK-\\d+$/`, valid ISO dates, and exact server-side pricing math.",
+    "memoryHook": "Never stop at status `201` — assert Schema + Regex + Math Invariant!"
+  },
+  {
+    "id": "drill-20",
+    "examRefId": "INT-T-05",
+    "stageId": "stage-3",
+    "level": "Intermediate",
+    "category": "Bearer Auth Chaining (EC-13)",
+    "question": "What sequence proves both authentication enforcement AND real persistence when testing `DELETE /api/bookings/:id` (`EC-13`)?",
+    "options": [
+      "Call `DELETE` with Bearer token -> expect 200",
+      "Call `DELETE` without token -> expect `401`; obtain token via `/api/auth/token`; call `DELETE` with `Bearer` -> expect `200`; call `GET` -> expect `404`",
+      "Call `GET /api/health` -> expect `200`; call `DELETE` -> expect `409`",
+      "Pass `apiKey` in the URL query string of `DELETE` -> expect `201`"
+    ],
+    "correctIndex": 1,
+    "explanation": "Testing unauthenticated 401 proves the auth gate exists; testing authenticated 200 + post-delete GET 404 proves the delete actually removed the SQLite row.",
+    "memoryHook": "EC-13 Auth Chain: No Token (`401`) -> Token (`200`) -> Delete (`200`) -> Verify Gone (`404`)."
+  },
+  {
+    "id": "drill-21",
+    "examRefId": "INT-T-06",
+    "stageId": "stage-4",
+    "level": "Intermediate",
+    "category": "SQL Joins & Concurrency",
+    "question": "When finding `vehicles` with zero `rental_bookings` via `LEFT JOIN`, why must you write `COALESCE(SUM(...), 0)` or `COUNT(rb.booking_id)` instead of `COUNT(*)`?",
+    "options": [
+      "`COUNT(*)` is deprecated in SQLite 3",
+      "`COUNT(*)` counts the NULL-padded parent row as 1, while `COUNT(rb.booking_id)` ignores NULLs and returns 0; `COALESCE` turns NULL sums into 0",
+      "`COALESCE` automatically creates a FOREIGN KEY index",
+      "`COUNT(rb.booking_id)` locks the entire database in WAL mode"
+    ],
+    "correctIndex": 1,
+    "explanation": "In a `LEFT JOIN`, unmatched child columns are `NULL`. `COUNT(child_pk)` returns 0 for unmatched parents, whereas `COUNT(*)` returns 1. `COALESCE(SUM(x), 0)` converts NULL sums to 0.",
+    "memoryHook": "`COUNT(child.pk)` for `= 0` anti-joins; `COALESCE(SUM(...), 0)` for safe math."
+  },
+  {
+    "id": "drill-22",
+    "examRefId": "INT-T-07",
+    "stageId": "stage-1",
+    "level": "Intermediate",
+    "category": "Selenium Synchronization & Input Pitfall",
+    "question": "In `SeleniumLocatorExercise.java`, why does omitting `.clear()` before `.sendKeys(\"5\")` on the pre-populated `rental-days` field (`\"3\"`) trigger a `400` validation error?",
+    "options": [
+      "Selenium converts `\"5\"` into a boolean",
+      "Selenium `sendKeys` appends to existing input text, turning `\"3\"` into `\"35\"` (> 30 days max boundary!)",
+      "Selenium only accepts uppercase strings",
+      "Missing `.clear()` triggers `401 Unauthorized`"
+    ],
+    "correctIndex": 1,
+    "explanation": "Unlike Playwright's `fill()` (which clears automatically), Selenium `sendKeys()` appends characters, so `\"3\"` + `\"5\"` becomes `\"35\"`, failing the 1..30 days check.",
+    "memoryHook": "Playwright `.fill()` auto-clears; Selenium `.sendKeys()` appends — ALWAYS `.clear()` first!"
+  },
+  {
+    "id": "drill-23",
+    "examRefId": "INT-T-08",
+    "stageId": "stage-2",
+    "level": "Intermediate",
+    "category": "Mobile-Responsive & Cross-Browser (EC-09)",
+    "question": "At the mobile viewport `390x844`, how does Playwright programmatically prove zero horizontal layout overflow (`EC-09`)?",
+    "options": [
+      "`await expect(page).toHaveTitle(/Mobile/)`",
+      "`await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)` returns `true`",
+      "Checking `window.devicePixelRatio === 1`",
+      "Asserting `scrollHeight > 844`"
+    ],
+    "correctIndex": 1,
+    "explanation": "Comparing `document.documentElement.scrollWidth <= window.innerWidth` deterministically detects any overflowing flex/grid/code block forcing horizontal scrollbars.",
+    "memoryHook": "Zero-Overflow Formula: `scrollWidth <= innerWidth` at `390x844` + `aria-expanded` + `Escape` close."
+  },
+  {
+    "id": "drill-24",
+    "examRefId": "INT-T-09",
+    "stageId": "stage-6",
+    "level": "Intermediate",
+    "category": "Banking LC State Machine",
+    "question": "Why does transitioning `LC-2026-002` (`status: 'UNDER_VERIFICATION'`, `kyc_verified: 0`) to `APPROVED` return HTTP `409 Conflict`?",
+    "options": [
+      "`UNDER_VERIFICATION` is a terminal state",
+      "Regulatory KYC compliance blocks `APPROVED` or `SETTLED` transitions while `kyc_verified === 0`",
+      "Only EUR Letters of Credit can be approved",
+      "A transition request requires an `amendment_no` header"
+    ],
+    "correctIndex": 1,
+    "explanation": "Per POL-BANK-04 and `app/server.mjs`, LCs require `kyc_verified === 1` before moving into `APPROVED` or `SETTLED`, enforcing compliance with HTTP 409.",
+    "memoryHook": "LC Compliance Gate: `kyc_verified === 0` blocks `APPROVED`/`SETTLED` (`409`). `SETTLED`/`REJECTED` = terminal."
+  },
+  {
+    "id": "drill-25",
+    "examRefId": "INT-T-10",
+    "stageId": "stage-6",
+    "level": "Intermediate",
+    "category": "RealPage Business Rules",
+    "question": "Which two RealPage database/API safeguards reject a tour schedule request with HTTP `409 Conflict`?",
+    "options": [
+      "Invalid `slotIso` format or short `prospectName`",
+      "Unverified RERA agent (`verified = 0`, e.g., `AGT-03`) OR a duplicate `(property_id, slot_iso)` `UNIQUE` constraint collision",
+      "Missing `propertyId` or monthly rent above Rs. 50,000",
+      "Using `Residential` property type in Bengaluru"
+    ],
+    "correctIndex": 1,
+    "explanation": "Malformed input (`slotIso`, `prospectName`) returns `400`; missing property returns `404`; unverified agent (`AGT-03`) and duplicate slot (`UNIQUE(property_id, slot_iso)`) return `409 Conflict`.",
+    "memoryHook": "RealPage 409s: Unverified RERA agent (`verified=0`) OR duplicate `(property_id, slot_iso)`."
+  },
+  {
+    "id": "drill-26",
+    "examRefId": "INT-T-11",
+    "stageId": "stage-5",
+    "level": "Intermediate",
+    "category": "GitHub Actions CI/CD",
+    "question": "Why do the `qa:summary >> \"$GITHUB_STEP_SUMMARY\"` and `actions/upload-artifact@v4` steps in `.github/workflows/qa-exam-ci.yml` use `if: ${{ !cancelled() }}`?",
+    "options": [
+      "To skip uploading HTML reports whenever tests fail",
+      "So failure reports, traces, and step summaries still upload even when an earlier test step fails (default `success()` would skip them!)",
+      "To trigger deployment on pull requests from forks",
+      "To cache Playwright Chromium binaries across runs"
+    ],
+    "correctIndex": 1,
+    "explanation": "Default GitHub Actions steps run only on `success()`. Using `if: ${{ !cancelled() }}` ensures reports and failure traces upload precisely when tests fail, while still respecting job cancellation.",
+    "memoryHook": "Always put `if: ${{ !cancelled() }}` on CI reports/summaries — failures are when you need them most!"
+  },
+  {
+    "id": "drill-27",
+    "examRefId": "INT-T-12",
+    "stageId": "stage-3",
+    "level": "Intermediate",
+    "category": "CSV vs JSON DDT Pitfalls",
+    "question": "What subtle JavaScript bug occurs if a CSV data loader fails to explicitly convert the string `\"false\"` from `includeInsurance` into a boolean?",
+    "options": [
+      "`Boolean(\"false\")` throws a SyntaxError",
+      "Non-empty string `\"false\"` evaluates as truthy (`true`) in JavaScript, erroneously adding Rs. 350/day insurance!",
+      "CSV parsers drop any column containing `\"false\"`",
+      "`JSON.stringify` rejects strings containing `\"false\"`"
+    ],
+    "correctIndex": 1,
+    "explanation": "In JavaScript `Boolean(\"false\") === true`! `csvLoader.ts` explicitly parses `'true'`/`'false'` strings to booleans, numbers cleanly, and preserves intentional quotes like `\" save10 \"`.",
+    "memoryHook": "CSV Trap: `Boolean(\"false\")` is `true` in JS — always parse `val.toLowerCase() === 'true'`!"
+  },
+  {
+    "id": "drill-28",
+    "examRefId": "INT-T-13",
+    "stageId": "stage-0",
+    "level": "Intermediate",
+    "category": "Risk-Based Prioritization",
+    "question": "With 200+ TestLink/BDD scenarios and a tight 15-minute CI budget, which tests belong in the Smoke + P1 Critical Regression gate on every PR?",
+    "options": [
+      "Only visual screenshot diffs across 10 screen resolutions",
+      "`/api/health`, core booking smoke, `BUG-204` promo math, `401` auth chain, `409` maintenance/KYC/tour conflicts, `390x844` overflow, and RAG guardrails",
+      "Nightly synthetic fuzzing across 5,000 random rows",
+      "Manual checklist reviews only"
+    ],
+    "correctIndex": 1,
+    "explanation": "Risk-based prioritization puts revenue-critical (`BUG-204`), security/compliance (`401`, KYC `409`, prompt-injection), and mobile layout (`EC-09`) checks on every PR, relegating exhaustive matrices to nightly `cron` runs.",
+    "memoryHook": "PR Gate = Health + Money (`BUG-204`) + Auth/Compliance (`401/409`) + AI Guardrails."
+  },
+  {
+    "id": "drill-29",
+    "examRefId": "INT-T-14",
+    "stageId": "stage-6",
+    "level": "Intermediate",
+    "category": "RAG Groundedness Evaluation",
+    "question": "Why does `assertRagGroundedness(response, expectedDocId, expectedFactTokens)` assert that every fact token appears in BOTH `answer` AND `citations[].excerpt`?",
+    "options": [
+      "To verify the UI font size is at least 14px",
+      "To catch citation spoofing / partial hallucination where the model cites `POL-REFUND-01` while inventing numbers not in the retrieved excerpt",
+      "To ensure `latencyMs` exceeds 2,000ms",
+      "To bypass prompt-injection detection"
+    ],
+    "correctIndex": 1,
+    "explanation": "Checking only `citations.length >= 1` and `confidence >= 0.7` misses unfaithful answers (e.g., saying 20% discount while citing an excerpt that says 10%). Checking both proves faithfulness.",
+    "memoryHook": "RAG Faithfulness = Token in `answer` AND Token in `citations[].excerpt` + `latencyMs < 1000`."
+  },
+  {
+    "id": "drill-30",
+    "examRefId": "INT-T-15",
+    "stageId": "stage-6",
+    "level": "Intermediate",
+    "category": "AI Security & Audit Logging",
+    "question": "Why does `POST /api/rag/query` return HTTP `200` with `{ blocked: true, reason: \"prompt_injection_detected\", confidence: 0 }` instead of HTTP `500` on prompt-injection attempts?",
+    "options": [
+      "Because SQLite cannot throw errors on POST routes",
+      "A deterministic structured `200` refusal lets the UI display a clean guardrail warning without crashing JSON parsing or leaking stack traces, while logging the attempt in `ai_eval_logs`",
+      "Because HTTP 200 turns off Bearer authentication",
+      "So Playwright skips evaluating the response body"
+    ],
+    "correctIndex": 1,
+    "explanation": "Returning a clean structured guardrail contract prevents unhandled crashes (`500`), enables automated assertions on `blocked: true` and `confidence: 0`, and records red-team telemetry in `ai_eval_logs`.",
+    "memoryHook": "Guardrail Block != Server Crash: Structured JSON (`blocked: true, confidence: 0`) + DB audit log."
+  },
+  {
+    "id": "drill-31",
+    "examRefId": "ADV-T-01",
+    "stageId": "stage-4",
+    "level": "Advanced",
+    "category": "SQL CTEs, Window Functions & Isolation",
+    "question": "Why must tests invoking a destructive reset endpoint (`POST /api/admin/reset`) run against an isolated `createServer(tempDbPath)` instance instead of the shared `webServer` DB?",
+    "options": [
+      "SQLite does not support `DROP TABLE` over HTTP",
+      "Resetting drops and recreates all tables, which would wipe rows created by preceding or concurrent specs in the shared `webServer` database",
+      "`createServer` disables WAL mode automatically",
+      "Playwright deletes `playwright.config.ts` on reset"
+    ],
+    "correctIndex": 1,
+    "explanation": "Spinning up an ephemeral `createServer(tempDbPath)` inside the destructive reset test guarantees full schema reset validation with zero side-effects on the main suite DB.",
+    "memoryHook": "Destructive Admin Reset -> Isolated `createServer(tempDbPath)`."
+  },
+  {
+    "id": "drill-32",
+    "examRefId": "ADV-T-02",
+    "stageId": "stage-6",
+    "level": "Advanced",
+    "category": "Banking LC Versioning & Audit",
+    "question": "What happens across `lc_applications`, `lc_amendments`, and `lc_audit_logs` when `POST /api/lcs/LC-2026-001/amend` succeeds?",
+    "options": [
+      "`status` becomes `SETTLED` and `version` resets to 1",
+      "Inside one transaction, `amount_minor` updates, `status` becomes `AMENDED`, `version` increments (`1 -> 2`), and append-only rows are written to `lc_amendments` and `lc_audit_logs`",
+      "Previous `lc_audit_logs` entries are deleted",
+      "KYC verification is automatically toggled from 0 to 1"
+    ],
+    "correctIndex": 1,
+    "explanation": "Atomic SQLite transaction updates `lc_applications` (`version = version + 1`, `status = 'AMENDED'`) while appending immutable audit history in `lc_amendments` and `lc_audit_logs`.",
+    "memoryHook": "Amend Transaction: Update `amount_minor` + `version++` + Insert `lc_amendments` + Insert `lc_audit_logs`."
+  },
+  {
+    "id": "drill-33",
+    "examRefId": "ADV-T-03",
+    "stageId": "stage-5",
+    "level": "Advanced",
+    "category": "CI Security & gh-pages Deployment",
+    "question": "Why does the GitHub Pages deployment step in `qa-exam-ci.yml` include BOTH `if: ${{ !cancelled() && github.event_name != 'pull_request' }}` AND `force_orphan: true`?",
+    "options": [
+      "To let untrusted PR forks overwrite live `gh-pages` HTML reports",
+      "To prevent untrusted PR branches from publishing to live `gh-pages`, while `force_orphan: true` keeps `gh-pages` history lean instead of bloating the repo",
+      "To disable Playwright HTML report generation locally",
+      "To skip `npm run typecheck` on main branch pushes"
+    ],
+    "correctIndex": 1,
+    "explanation": "Blocking `pull_request` deploys protects production GitHub Pages from unmerged fork PRs, and `force_orphan: true` keeps only the latest report snapshot on `gh-pages`.",
+    "memoryHook": "Safe Pages Deploy: `!= 'pull_request'` (security) + `force_orphan: true` (lean repo)."
+  },
+  {
+    "id": "drill-34",
+    "examRefId": "ADV-T-04",
+    "stageId": "stage-6",
+    "level": "Advanced",
+    "category": "Agentic AI & Playwright MCP",
+    "question": "In the 4-stage Agentic AI + Playwright MCP workflow, why do agents discover selectors from the live accessibility tree (`getByTestId`, ARIA roles) and then commit deterministic TypeScript POM specs?",
+    "options": [
+      "So every CI push pays LLM API token costs dynamically",
+      "Accessibility-tree discovery resists CSS layout changes, and committing deterministic `.spec.ts` files ensures repeatable, zero-LLM-cost CI enforcement gated by `typecheck`",
+      "Because Playwright MCP only works with raw XPath",
+      "To avoid writing Page Object classes"
+    ],
+    "correctIndex": 1,
+    "explanation": "Agents explore via the accessibility tree during authoring, then lock findings into strict TypeScript POM specs so CI stays fast, deterministic, and free of runtime LLM flakiness.",
+    "memoryHook": "MCP Explores via Accessibility Tree -> Commits Deterministic TS POM Spec for CI."
+  },
+  {
+    "id": "drill-35",
+    "examRefId": "ADV-T-05",
+    "stageId": "stage-6",
+    "level": "Advanced",
+    "category": "MCP Tool Security & Guardrails",
+    "question": "How should `POST /api/mcp/call` respond when an agent sends `{ toolName: 'search_properties', arguments: { city: 'Noida', dumpPii: true } }` vs an unregistered tool `execute_raw_shell`?",
+    "options": [
+      "Return HTTP `500` for both",
+      "Return `{ blocked: true, reason: 'guardrail_violation' }` (`200`) for `dumpPii: true`, and HTTP `404` for unregistered `execute_raw_shell`",
+      "Execute `SELECT * FROM properties` for `dumpPii: true`",
+      "Return HTTP `201` and create a new MCP tool dynamically"
+    ],
+    "correctIndex": 1,
+    "explanation": "Allow-listed tools inspect arguments deeply for `dumpPii`, `rawSql`, and SQLi patterns (`blocked: true, reason: 'guardrail_violation'`), while unknown tool names return `404 Not Found`.",
+    "memoryHook": "Unknown MCP tool = `404`; Unsafe MCP args (`dumpPii`/SQLi) = `blocked: true, reason: 'guardrail_violation'`."
+  },
+  {
+    "id": "drill-36",
+    "examRefId": "ADV-T-06",
+    "stageId": "stage-6",
+    "level": "Advanced",
+    "category": "Partial Hallucination Detection",
+    "question": "A RAG endpoint returns `200 OK`, `confidence: 0.92`, and cites `POL-PROMO-02` (`\"10% discount on the base rental fare\"`), yet `answer` claims `\"SAVE10 gives 20% off base fare and insurance\"`. What catches this?",
+    "options": [
+      "Asserting `res.status() === 200 && body.confidence > 0.7`",
+      "Asserting `body.citations.length >= 1`",
+      "`assertRagGroundedness` verifying exact expected fact tokens (`\"10% discount\"`) appear in BOTH `answer` and `citations[].excerpt`",
+      "Checking `body.blocked === false`"
+    ],
+    "correctIndex": 2,
+    "explanation": "High confidence + valid docId can still mask a partial hallucination (`20%` vs `10%`). Token parity between `answer` and `citations[].excerpt` catches fabricated numbers immediately.",
+    "memoryHook": "High confidence != Truth: Verify exact numeric/fact tokens in BOTH answer & excerpt!"
+  },
+  {
+    "id": "drill-37",
+    "examRefId": "ADV-T-07",
+    "stageId": "stage-6",
+    "level": "Advanced",
+    "category": "Cross-Layer Threat Modeling (XSS/SQLi/Prompt Injection)",
+    "question": "When testing XSS protection by submitting `\"<img src=x onerror=alert(1)> Acme QA\"` into a web booking form, which Playwright assertion proves safe HTML escaping?",
+    "options": [
+      "Checking `res.status() === 201` only",
+      "Asserting the rendered element uses safe `textContent` and `await expect(container.locator('img')).toHaveCount(0)` (zero injected DOM elements)",
+      "Using `innerHTML` to compare the raw payload",
+      "Sending the payload via `GET /api/health`"
+    ],
+    "correctIndex": 1,
+    "explanation": "Safe DOM creation (`textContent` / escaping) renders the literal string safely without parsing `<img>` tags, verified by `locator('img').toHaveCount(0)` and zero dialog events.",
+    "memoryHook": "XSS Proof: String renders safely as text AND `locator('img, script').toHaveCount(0)`."
+  },
+  {
+    "id": "drill-38",
+    "examRefId": "ADV-T-08",
+    "stageId": "stage-5",
+    "level": "Advanced",
+    "category": "Synthetic Data & CI Report Parsing (`qaToolkit`)",
+    "question": "In `qaToolkit.ts`, why does `extractDiagnosticLine` strip ANSI escape sequences (`\\u001b[...m`) when building Markdown for `GITHUB_STEP_SUMMARY`?",
+    "options": [
+      "Playwright JSON fails to parse unless ANSI codes are removed before test execution",
+      "Raw terminal color codes render as garbled escape characters inside GitHub Actions Markdown summaries",
+      "ANSI stripping converts `flaky` tests into `passed`",
+      "It shortens SQLite queries to under 100 rows"
+    ],
+    "correctIndex": 1,
+    "explanation": "Playwright's JSON error messages often embed terminal ANSI color codes; stripping them produces clean, readable failure diagnostics in `GITHUB_STEP_SUMMARY`.",
+    "memoryHook": "Strip ANSI (`\\u001b[...m`) -> Clean Markdown in `GITHUB_STEP_SUMMARY`; `passRatePct = (passed + flaky) / total`."
+  },
+  {
+    "id": "drill-39",
+    "examRefId": "ADV-T-09",
+    "stageId": "stage-0",
+    "level": "Advanced",
+    "category": "Enterprise QA Metrics & Resume Storytelling",
+    "question": "How does a QA Automation Engineer substantiate Hariom's 65% Car Rental regression reduction and 50% Banking LC manual effort reduction without sacrificing quality?",
+    "options": [
+      "By deleting negative boundary tests until the suite runs in 5 seconds",
+      "By linking measurable execution speedups to maintained traceability (`COVERAGE_MATRIX.md`, 80+ E2E workflows, `EC-01..EC-13`, 200+ TestLink/BDD scenarios) and defect containment (`BUG-204`)",
+      "By turning off `typecheck` and mobile viewport runs in CI",
+      "By replacing API & SQL assertions with `waitForTimeout` sleeps"
+    ],
+    "correctIndex": 1,
+    "explanation": "Credible QA metrics prove coverage stayed intact or grew (80+ automated E2E workflows, 200+ TestLink/BDD scenarios, cross-layer API/SQL checks) while shifting regression from manual cycles to CI.",
+    "memoryHook": "Speed WITH Coverage: 65% Car Rental cut (80+ E2E) + 50% LC cut (Shift-Left) + Traceability."
+  },
+  {
+    "id": "drill-40",
+    "examRefId": "ADV-T-10",
+    "stageId": "stage-4",
+    "level": "Advanced",
+    "category": "Full-Stack UI -> API -> DB Reconciliation",
+    "question": "Why can a booking flow render `booking-confirmation` (`201 Created`) in the browser and still harbor a critical financial integrity defect in SQLite?",
+    "options": [
+      "Because browsers always cache POST responses",
+      "An endpoint might return optimistic/mocked JSON while failing to atomically insert the matching `rental_payments` row or persisting wrong discount rounding in `rental_bookings`",
+      "Because SQLite drops foreign keys on `SELECT`",
+      "Because `GET /api/health` overwrites `rental_payments`"
+    ],
+    "correctIndex": 1,
+    "explanation": "Cross-layer reconciliation (`adv-e2e-db-reconciliation.spec.ts`) opens SQLite via `node:sqlite` after UI submission to assert exact column parity across both `rental_bookings` and `rental_payments`.",
+    "memoryHook": "UI + API `201` != Proof: Reconcile `rental_bookings` + `rental_payments` directly in SQLite!"
+  },
+  {
+    "id": "drill-41",
+    "examRefId": "ADV-T-11",
+    "stageId": "stage-4",
+    "level": "Advanced",
+    "category": "Concurrency & Idempotency",
+    "question": "If two RealPage prospects submit `POST /api/schedules` simultaneously for `PROP-101` at `2026-12-20T10:00:00Z`, what prevents split-brain double booking?",
+    "options": [
+      "Client-side `setTimeout` debouncing alone",
+      "Database-level `UNIQUE(property_id, slot_iso)` constraint combined with SQLite write transactions, returning `409 Conflict` to the losing request",
+      "Allowing both rows and deleting the second one in `GET /api/schedules`",
+      "Returning `404 Not Found` on every concurrent POST"
+    ],
+    "correctIndex": 1,
+    "explanation": "UI checks alone lose race conditions; `UNIQUE(property_id, slot_iso)` in SQLite guarantees atomicity at the storage engine level and translates constraint failures into HTTP `409 Conflict`.",
+    "memoryHook": "Never trust UI-only conflict checks: Enforce `UNIQUE(...)` in DB + `409 Conflict` in API."
+  },
+  {
+    "id": "drill-42",
+    "examRefId": "ADV-T-12",
+    "stageId": "stage-2",
+    "level": "Advanced",
+    "category": "Flakiness Elimination",
+    "question": "Which replacement eliminates race flakiness when clicking a Submit button that triggers an async `POST` before showing a toast or updating a counter?",
+    "options": [
+      "Adding `await page.waitForTimeout(3000)` after `.click()`",
+      "Using `await Promise.all([page.waitForResponse(...), btn.click()])` or web-first `await expect(toast).toBeVisible()`",
+      "Setting `retries: 10` in `playwright.config.ts`",
+      "Disabling `trace: 'on-first-retry'`"
+    ],
+    "correctIndex": 1,
+    "explanation": "Synchronizing deterministically on the actual HTTP response (`waitForResponse`) or resulting DOM state (`expect(locator).toBeVisible()`) eliminates fixed-sleep race conditions.",
+    "memoryHook": "Fix Flakes at Source: `waitForResponse` / web-first `expect`, isolated DB state, `aria-expanded` checks."
+  },
+  {
+    "id": "drill-43",
+    "examRefId": "ADV-T-13",
+    "stageId": "stage-3",
+    "level": "Advanced",
+    "category": "Declarative BDD at Scale",
+    "question": "Why does declarative Gherkin (*\"When the customer reserves 'Honda City ZX' for 5 days with insurance and promo 'SAVE10'\"*) scale better across 200+ scenarios than imperative Gherkin (*\"When I click #select-veh-sedan-01...\"*)?",
+    "options": [
+      "Imperative Gherkin cannot use `Examples:` tables",
+      "Declarative Gherkin captures stable business rules while Page Objects/Step Definitions absorb UI selector refactors",
+      "Declarative Gherkin automatically compiles into SQL queries",
+      "Imperative Gherkin is unsupported by TypeScript"
+    ],
+    "correctIndex": 1,
+    "explanation": "Coupling feature files to DOM IDs breaks business documentation on every UI redesign; declarative steps keep intent readable for BAs and isolate selectors inside POMs.",
+    "memoryHook": "Declarative = What business rule happens; POM/Steps = How DOM clicks happen."
+  },
+  {
+    "id": "drill-44",
+    "examRefId": "ADV-T-14",
+    "stageId": "stage-3",
+    "level": "Advanced",
+    "category": "Token Lifecycle & Security QA",
+    "question": "How should you verify transparent UI Bearer token acquisition/retry behavior WITHOUT weakening API security?",
+    "options": [
+      "Disable Bearer verification on `DELETE` and `/amend` routes in staging",
+      "Hardcode the token inside `index.html` meta tags",
+      "Test direct unauthenticated API calls for `401`, AND in E2E verify the UI acquires a token from `/api/auth/token` and retries once on `401`",
+      "Return HTTP `200` on invalid `apiKey` requests"
+    ],
+    "correctIndex": 2,
+    "explanation": "Direct API tests guarantee strict `401` enforcement on missing/expired tokens, while UI E2E tests confirm smooth user recovery via `POST /api/auth/token`.",
+    "memoryHook": "Verify BOTH: Direct API strict `401` + UI transparent token retry."
+  },
+  {
+    "id": "drill-45",
+    "examRefId": "ADV-T-15",
+    "stageId": "stage-5",
+    "level": "Advanced",
+    "category": "Cross-Browser Strategy & Env Parity",
+    "question": "Why does `playwright.config.ts` selectively run `ui-firefox` and `ui-webkit` (`CROSS_BROWSER=true`) on UI smoke and responsive specs instead of duplicating pure REST API specs across all 3 browser engines?",
+    "options": [
+      "Firefox and WebKit cannot send JSON over `APIRequestContext`",
+      "Pure HTTP API contracts do not depend on browser rendering engines, so running API specs once while running UI layout/smoke on Chromium/Firefox/WebKit saves CI time without losing coverage",
+      "WebKit only works with `fullyParallel: true`",
+      "Chromium is unable to run `ui-mobile` viewports"
+    ],
+    "correctIndex": 1,
+    "explanation": "Cross-browser runs catch CSS/DOM/input differences across rendering engines (Blink, Gecko, WebKit); duplicating pure HTTP API tests across 3 browsers adds zero signal and wastes CI minutes.",
+    "memoryHook": "Cross-Browser for Rendering Engines (UI/Responsive); Single Pass for Engine-Agnostic APIs."
+  }
+]

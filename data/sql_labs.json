@@ -1,0 +1,332 @@
+[
+  {
+    "id": "sql-01",
+    "stageId": "stage-4",
+    "level": "Beginner",
+    "title": "BEG-SQL-01: Filter & Sort Available Fleet Vehicles",
+    "domain": "Car Rental",
+    "prompt": "Query the `vehicles` table to list all currently available vehicles (`available = 1`), ordered by `daily_rate_inr` descending (`LIMIT 10`). Return columns: `id`, `name`, `category`, `daily_rate_inr`, `transmission`, `seats`.",
+    "hint": "Use `WHERE available = 1` (SQLite stores booleans as `0`/`1`) and `ORDER BY daily_rate_inr DESC LIMIT 10`.",
+    "starterSql": "SELECT id, name, category\nFROM vehicles;",
+    "solutionSql": "SELECT id, name, category, daily_rate_inr, transmission, seats\nFROM vehicles\nWHERE available = 1\nORDER BY daily_rate_inr DESC\nLIMIT 10;",
+    "expectedColumns": [
+      "id",
+      "name",
+      "category",
+      "daily_rate_inr",
+      "transmission",
+      "seats"
+    ],
+    "expectedMinRows": 3,
+    "requiredRowIncludes": {
+      "id": "veh-suv-02",
+      "daily_rate_inr": 3600
+    },
+    "dialectNote": "SQLite & MySQL support `LIMIT 10`; SQL Server uses `SELECT TOP 10 ...` (or `OFFSET 0 ROWS FETCH NEXT 10 ROWS ONLY`). Boolean storage: SQLite `INTEGER (0/1)`, MySQL `TINYINT(1)`, SQL Server `BIT`.",
+    "memoryTip": "W-O-L: WHERE filters rows, ORDER BY sorts them, LIMIT caps the slice (SQL Server puts TOP right after SELECT)."
+  },
+  {
+    "id": "sql-02",
+    "stageId": "stage-4",
+    "level": "Beginner",
+    "title": "BEG-SQL-02: Group & Sum Rental Bookings by Status",
+    "domain": "Car Rental",
+    "prompt": "Aggregate `rental_bookings` by `status` (`CONFIRMED` vs `CANCELLED`) to compute `COUNT(*) AS booking_count` and `SUM(total_inr) AS total_billed_inr`, ordered by `booking_count DESC`.",
+    "hint": "Every non-aggregated column in SELECT (`status`) must appear in `GROUP BY status`. Alias the aggregates cleanly.",
+    "starterSql": "SELECT status,\n       COUNT(*) AS booking_count\nFROM rental_bookings\nGROUP BY status;",
+    "solutionSql": "SELECT status,\n       COUNT(*) AS booking_count,\n       SUM(total_inr) AS total_billed_inr\nFROM rental_bookings\nGROUP BY status\nORDER BY booking_count DESC;",
+    "expectedColumns": [
+      "status",
+      "booking_count",
+      "total_billed_inr"
+    ],
+    "expectedMinRows": 2,
+    "requiredRowIncludes": {
+      "status": "CONFIRMED",
+      "booking_count": 2,
+      "total_billed_inr": 14190
+    },
+    "dialectNote": "Standard ANSI SQL aggregate syntax works identically across SQLite, MySQL, and SQL Server. Always use explicit `AS` column aliases so API/DB reconciliation tests can assert exact keys.",
+    "memoryTip": "Rule of GROUP BY: Any column in SELECT without COUNT/SUM/MAX/MIN/AVG must be listed in GROUP BY."
+  },
+  {
+    "id": "sql-03",
+    "stageId": "stage-4",
+    "level": "Beginner",
+    "title": "BEG-SQL-03: Normalized SAVE10 Promo Booking Check",
+    "domain": "Car Rental",
+    "prompt": "Find all `CONFIRMED` rows in `rental_bookings` that used promo code `SAVE10`, normalizing case and leading/trailing spaces with `UPPER(TRIM(promo_code)) = 'SAVE10'`. Return `booking_id`, `vehicle_id`, `customer_name`, `days`, `base_fare_inr`, `insurance_fee_inr`, `discount_inr`, and `total_inr`.",
+    "hint": "Combine `WHERE status = 'CONFIRMED'` with `AND UPPER(TRIM(promo_code)) = 'SAVE10'` to verify EC-06 normalization.",
+    "starterSql": "SELECT booking_id, vehicle_id, customer_name, total_inr\nFROM rental_bookings\nWHERE status = 'CONFIRMED';",
+    "solutionSql": "SELECT booking_id, vehicle_id, customer_name, days,\n       base_fare_inr, insurance_fee_inr, discount_inr, total_inr\nFROM rental_bookings\nWHERE status = 'CONFIRMED'\n  AND UPPER(TRIM(promo_code)) = 'SAVE10';",
+    "expectedColumns": [
+      "booking_id",
+      "vehicle_id",
+      "customer_name",
+      "days",
+      "base_fare_inr",
+      "insurance_fee_inr",
+      "discount_inr",
+      "total_inr"
+    ],
+    "expectedMinRows": 1,
+    "requiredRowIncludes": {
+      "booking_id": "BK-1001",
+      "discount_inr": 660,
+      "total_inr": 6990
+    },
+    "dialectNote": "`UPPER(TRIM(col))` works natively in SQLite, MySQL, and SQL Server 2017+ (older SQL Server used `LTRIM(RTRIM(col))`).",
+    "memoryTip": "EC-06 Guardrail: Never compare raw promo strings with `=`; always `UPPER(TRIM(promo_code)) = 'SAVE10'`."
+  },
+  {
+    "id": "sql-04",
+    "stageId": "stage-4",
+    "level": "Beginner",
+    "title": "BEG-SQL-04: Filter Available RealPage Properties in Noida or Bengaluru",
+    "domain": "RealPage",
+    "prompt": "Query `properties` for `AVAILABLE` listings located in `'Noida'` or `'Bengaluru'` using `IN ('Noida', 'Bengaluru')`, sorted by `monthly_rent_inr ASC`. Return `property_id`, `title`, `city`, `property_type`, `monthly_rent_inr`, and `status`.",
+    "hint": "Filter `WHERE status = 'AVAILABLE' AND city IN ('Noida', 'Bengaluru')` and sort ascending on `monthly_rent_inr`.",
+    "starterSql": "SELECT property_id, title, city, monthly_rent_inr, status\nFROM properties\nWHERE status = 'AVAILABLE';",
+    "solutionSql": "SELECT property_id, title, city, property_type, monthly_rent_inr, status\nFROM properties\nWHERE status = 'AVAILABLE'\n  AND city IN ('Noida', 'Bengaluru')\nORDER BY monthly_rent_inr ASC;",
+    "expectedColumns": [
+      "property_id",
+      "title",
+      "city",
+      "property_type",
+      "monthly_rent_inr",
+      "status"
+    ],
+    "expectedMinRows": 3,
+    "requiredRowIncludes": {
+      "property_id": "PROP-101",
+      "city": "Noida",
+      "monthly_rent_inr": 28000
+    },
+    "dialectNote": "SQLite string comparisons with `=` and `IN (...)` are case-sensitive by default unless `COLLATE NOCASE` is specified; MySQL default collations are often case-insensitive.",
+    "memoryTip": "Use `IN ('Noida', 'Bengaluru')` instead of chained `OR` clauses—cleaner to read and less prone to operator-precedence bugs with `AND`."
+  },
+  {
+    "id": "sql-05",
+    "stageId": "stage-4",
+    "level": "Beginner",
+    "title": "BEG-SQL-05: Identify Banking LCs Pending KYC Verification",
+    "domain": "Banking LC",
+    "prompt": "Query `lc_applications` to locate all Letter of Credit applications pending KYC verification (`kyc_verified = 0`). Return `lc_id`, `applicant_name`, `beneficiary_name`, `currency`, `amount_minor`, `status`, and `kyc_verified`.",
+    "hint": "Check `WHERE kyc_verified = 0` on `lc_applications`. These are the exact LCs that must return HTTP 409 if an approval transition is attempted.",
+    "starterSql": "SELECT lc_id, applicant_name, status, kyc_verified\nFROM lc_applications;",
+    "solutionSql": "SELECT lc_id, applicant_name, beneficiary_name, currency,\n       amount_minor, status, kyc_verified\nFROM lc_applications\nWHERE kyc_verified = 0;",
+    "expectedColumns": [
+      "lc_id",
+      "applicant_name",
+      "beneficiary_name",
+      "currency",
+      "amount_minor",
+      "status",
+      "kyc_verified"
+    ],
+    "expectedMinRows": 1,
+    "requiredRowIncludes": {
+      "lc_id": "LC-2026-002",
+      "kyc_verified": 0
+    },
+    "dialectNote": "`amount_minor` is stored as `INTEGER` across SQLite, MySQL (`BIGINT`), and SQL Server (`BIGINT`) so currency values never suffer IEEE-754 floating-point rounding drift.",
+    "memoryTip": "No KYC = No Approval (`kyc_verified = 0` -> HTTP 409 Conflict on `APPROVED` or `SETTLED`)."
+  },
+  {
+    "id": "sql-06",
+    "stageId": "stage-4",
+    "level": "Intermediate",
+    "title": "INT-SQL-01: Multi-Table Car Rental Revenue Reconciliation",
+    "domain": "Car Rental",
+    "prompt": "Join `rental_bookings` (`rb`) with `vehicles` (`v` via `INNER JOIN`) and `rental_payments` (`rp` via `LEFT JOIN`) to reconcile billed totals against payment amounts (`(rb.total_inr - COALESCE(rp.amount_inr, 0)) AS reconciliation_diff_inr`), ordered by `rb.booking_id`. Return `booking_id`, `vehicle_name`, `category`, `customer_name`, `booking_status`, `total_inr`, `payment_id`, `payment_method`, `payment_status`, and `reconciliation_diff_inr`.",
+    "hint": "Use `LEFT JOIN rental_payments rp ON rb.booking_id = rp.booking_id` and `COALESCE(rp.amount_inr, 0)` so bookings missing a payment row still surface with a non-zero diff instead of NULL.",
+    "starterSql": "SELECT rb.booking_id, rb.customer_name, rb.total_inr\nFROM rental_bookings rb\nORDER BY rb.booking_id;",
+    "solutionSql": "SELECT rb.booking_id,\n       v.name AS vehicle_name,\n       v.category,\n       rb.customer_name,\n       rb.status AS booking_status,\n       rb.total_inr,\n       rp.payment_id,\n       rp.payment_method,\n       rp.payment_status,\n       (rb.total_inr - COALESCE(rp.amount_inr, 0)) AS reconciliation_diff_inr\nFROM rental_bookings rb\nINNER JOIN vehicles v ON rb.vehicle_id = v.id\nLEFT JOIN rental_payments rp ON rb.booking_id = rp.booking_id\nORDER BY rb.booking_id;",
+    "expectedColumns": [
+      "booking_id",
+      "vehicle_name",
+      "category",
+      "customer_name",
+      "booking_status",
+      "total_inr",
+      "payment_id",
+      "payment_method",
+      "payment_status",
+      "reconciliation_diff_inr"
+    ],
+    "expectedMinRows": 3,
+    "requiredRowIncludes": {
+      "booking_id": "BK-1001",
+      "reconciliation_diff_inr": 0
+    },
+    "dialectNote": "`COALESCE(expr, 0)` is ANSI SQL and works in SQLite, MySQL, and SQL Server (unlike `IFNULL` in MySQL/SQLite or `ISNULL` in SQL Server).",
+    "memoryTip": "Always use `LEFT JOIN` + `COALESCE(..., 0)` when hunting orphaned or missing child payment records."
+  },
+  {
+    "id": "sql-07",
+    "stageId": "stage-4",
+    "level": "Intermediate",
+    "title": "INT-SQL-05: LEFT JOIN Anti-Join for Unbooked Vehicles",
+    "domain": "Car Rental",
+    "prompt": "Find all vehicles that have zero bookings using a `LEFT JOIN` from `vehicles` (`v`) to `rental_bookings` (`rb`) grouped by `v.id, v.name, v.category, v.available` with `HAVING COUNT(rb.booking_id) = 0`. Return `vehicle_id` (`v.id`), `name`, `category`, `available`, and `total_bookings`.",
+    "hint": "Always count `COUNT(rb.booking_id)` (never `COUNT(*)`) after a `LEFT JOIN`, because `COUNT(*)` counts the NULL-padded parent row as 1!",
+    "starterSql": "SELECT v.id AS vehicle_id, v.name, v.available\nFROM vehicles v;",
+    "solutionSql": "SELECT v.id AS vehicle_id,\n       v.name,\n       v.category,\n       v.available,\n       COUNT(rb.booking_id) AS total_bookings\nFROM vehicles v\nLEFT JOIN rental_bookings rb ON v.id = rb.vehicle_id\nGROUP BY v.id, v.name, v.category, v.available\nHAVING COUNT(rb.booking_id) = 0;",
+    "expectedColumns": [
+      "vehicle_id",
+      "name",
+      "category",
+      "available",
+      "total_bookings"
+    ],
+    "expectedMinRows": 1,
+    "requiredRowIncludes": {
+      "vehicle_id": "veh-maint-04",
+      "total_bookings": 0
+    },
+    "dialectNote": "MySQL `ONLY_FULL_GROUP_BY` and SQL Server both require all non-aggregated SELECT columns (`v.id, v.name, v.category, v.available`) to appear in `GROUP BY`. SQLite allows omitting them, but listing all 4 keeps the query portable.",
+    "memoryTip": "LEFT JOIN Anti-Join Trap: `COUNT(child.pk)` ignores NULLs (gives 0); `COUNT(*)` counts NULL rows (gives 1)."
+  },
+  {
+    "id": "sql-08",
+    "stageId": "stage-4",
+    "level": "Intermediate",
+    "title": "INT-SQL-03: RealPage Lease Ledger Outstanding Balance Audit",
+    "domain": "RealPage",
+    "prompt": "Join `properties` (`p`) and `lease_ledger` (`ll`), group by `p.property_id, p.title, p.city`, filter `HAVING outstanding_inr > 0`, and order by `outstanding_inr DESC`. Return `property_id`, `title`, `city`, `invoice_count`, `total_billed_inr`, `total_paid_inr`, and `outstanding_inr`.",
+    "hint": "Compute total billed per row as `ll.rent_inr + ll.maintenance_inr + COALESCE(ll.late_fee_inr, 0)` and subtract `COALESCE(ll.paid_inr, 0)` inside `SUM(...)`.",
+    "starterSql": "SELECT property_id, COUNT(entry_id) AS invoice_count\nFROM lease_ledger\nGROUP BY property_id;",
+    "solutionSql": "SELECT p.property_id,\n       p.title,\n       p.city,\n       COUNT(ll.entry_id) AS invoice_count,\n       SUM(ll.rent_inr + ll.maintenance_inr + COALESCE(ll.late_fee_inr, 0)) AS total_billed_inr,\n       SUM(COALESCE(ll.paid_inr, 0)) AS total_paid_inr,\n       SUM((ll.rent_inr + ll.maintenance_inr + COALESCE(ll.late_fee_inr, 0)) - COALESCE(ll.paid_inr, 0)) AS outstanding_inr\nFROM properties p\nINNER JOIN lease_ledger ll ON p.property_id = ll.property_id\nGROUP BY p.property_id, p.title, p.city\nHAVING outstanding_inr > 0\nORDER BY outstanding_inr DESC;",
+    "expectedColumns": [
+      "property_id",
+      "title",
+      "city",
+      "invoice_count",
+      "total_billed_inr",
+      "total_paid_inr",
+      "outstanding_inr"
+    ],
+    "expectedMinRows": 2,
+    "requiredRowIncludes": {
+      "property_id": "PROP-105",
+      "outstanding_inr": 62500
+    },
+    "dialectNote": "SQLite & MySQL allow column aliases (`outstanding_inr`) inside `HAVING`; SQL Server requires repeating the aggregate expression `HAVING SUM(...) > 0` because `HAVING` evaluates before `SELECT` aliases in T-SQL.",
+    "memoryTip": "WHERE filters rows BEFORE grouping; HAVING filters groups AFTER SUM/COUNT."
+  },
+  {
+    "id": "sql-09",
+    "stageId": "stage-4",
+    "level": "Intermediate",
+    "title": "INT-SQL-02: RealPage Tour Schedules & RERA Agent Verification Join",
+    "domain": "RealPage",
+    "prompt": "Join `tour_schedules` (`ts`), `properties` (`p`), and `property_agents` (`pa`) via `INNER JOIN` to verify every scheduled tour belongs to a RERA-licensed agent (`pa.verified`). Order by `ts.slot_iso ASC` and return `schedule_id`, `property_id`, `property_title`, `city`, `agent_id`, `agent_name`, `rera_license`, `agent_verified`, `prospect_name`, `slot_iso`, and `tour_status`.",
+    "hint": "Join `ts.property_id = p.property_id` and `ts.agent_id = pa.agent_id`, aliasing `p.title AS property_title`, `pa.full_name AS agent_name`, `pa.verified AS agent_verified`, and `ts.status AS tour_status`.",
+    "starterSql": "SELECT schedule_id, property_id, agent_id, prospect_name, slot_iso\nFROM tour_schedules\nORDER BY slot_iso ASC;",
+    "solutionSql": "SELECT ts.schedule_id,\n       p.property_id,\n       p.title AS property_title,\n       p.city,\n       pa.agent_id,\n       pa.full_name AS agent_name,\n       pa.rera_license,\n       pa.verified AS agent_verified,\n       ts.prospect_name,\n       ts.slot_iso,\n       ts.status AS tour_status\nFROM tour_schedules ts\nINNER JOIN properties p ON ts.property_id = p.property_id\nINNER JOIN property_agents pa ON ts.agent_id = pa.agent_id\nORDER BY ts.slot_iso ASC;",
+    "expectedColumns": [
+      "schedule_id",
+      "property_id",
+      "property_title",
+      "city",
+      "agent_id",
+      "agent_name",
+      "rera_license",
+      "agent_verified",
+      "prospect_name",
+      "slot_iso",
+      "tour_status"
+    ],
+    "expectedMinRows": 3,
+    "requiredRowIncludes": {
+      "schedule_id": "SCH-301",
+      "rera_license": "RERA-UP-1001",
+      "agent_verified": 1
+    },
+    "dialectNote": "`tour_schedules` enforces `UNIQUE(property_id, slot_iso)` at the database engine level across SQLite, MySQL, and SQL Server, preventing concurrent double-booking race conditions.",
+    "memoryTip": "Three-table star join: `tour_schedules` sits in the center linking `properties` and `property_agents`."
+  },
+  {
+    "id": "sql-10",
+    "stageId": "stage-4",
+    "level": "Advanced",
+    "title": "ADV-SQL-01: Banking LC Amendment & Audit Trail CTE Reconciliation",
+    "domain": "Banking LC",
+    "prompt": "Write two CTEs (`latest_amend` summarizing `lc_amendments` by `lc_id`, and `audit_counts` summarizing `lc_audit_logs` by `lc_id`) and `LEFT JOIN` them onto `lc_applications` (`la`) ordered by `la.lc_id`. Return `lc_id`, `applicant_name`, `currency`, `amount_minor`, `amount_major_units` (`ROUND(la.amount_minor / 100.0, 2)`), `status`, `version`, `amendment_count`, `audit_event_count`, and `last_audit_at`.",
+    "hint": "Define `WITH latest_amend AS (...), audit_counts AS (...)`, then `LEFT JOIN` both onto `lc_applications la` using `COALESCE(..., 0)` for counts.",
+    "starterSql": "SELECT lc_id, applicant_name, currency, amount_minor, status, version\nFROM lc_applications\nORDER BY lc_id;",
+    "solutionSql": "WITH latest_amend AS (\n    SELECT lc_id,\n           MAX(amendment_no) AS latest_amendment_no,\n           COUNT(*) AS total_amendments\n    FROM lc_amendments\n    GROUP BY lc_id\n),\naudit_counts AS (\n    SELECT lc_id,\n           COUNT(*) AS audit_event_count,\n           MAX(logged_at) AS last_audit_at\n    FROM lc_audit_logs\n    GROUP BY lc_id\n)\nSELECT la.lc_id,\n       la.applicant_name,\n       la.currency,\n       la.amount_minor,\n       ROUND(la.amount_minor / 100.0, 2) AS amount_major_units,\n       la.status,\n       la.version,\n       COALESCE(amd.total_amendments, 0) AS amendment_count,\n       COALESCE(ac.audit_event_count, 0) AS audit_event_count,\n       ac.last_audit_at\nFROM lc_applications la\nLEFT JOIN latest_amend amd ON la.lc_id = amd.lc_id\nLEFT JOIN audit_counts ac ON la.lc_id = ac.lc_id\nORDER BY la.lc_id;",
+    "expectedColumns": [
+      "lc_id",
+      "applicant_name",
+      "currency",
+      "amount_minor",
+      "amount_major_units",
+      "status",
+      "version",
+      "amendment_count",
+      "audit_event_count",
+      "last_audit_at"
+    ],
+    "expectedMinRows": 4,
+    "requiredRowIncludes": {
+      "lc_id": "LC-2026-003",
+      "amount_minor": 1800000,
+      "amendment_count": 1
+    },
+    "dialectNote": "Dividing `amount_minor / 100.0` (with `.0`) avoids integer division truncation in SQLite and SQL Server; MySQL performs decimal division with `/` automatically (`DIV` for integer division).",
+    "memoryTip": "CTEs (`WITH ... AS`) prevent row-multiplication bugs caused by joining two 1-to-many child tables directly."
+  },
+  {
+    "id": "sql-11",
+    "stageId": "stage-4",
+    "level": "Advanced",
+    "title": "ADV-SQL-02: Compliance Audit on APPROVED / SETTLED LC KYC & Logs",
+    "domain": "Banking LC",
+    "prompt": "Using a CTE `compliance_flags` over `lc_applications` (`la`), check whether any `APPROVED` or `SETTLED` LC violates `kyc_verified = 1` or lacks entries in `lc_audit_logs`. Return a single summary row with `total_lcs`, `kyc_violations`, and `missing_audit_trails`.",
+    "hint": "Use `CASE WHEN la.status IN ('APPROVED', 'SETTLED') AND la.kyc_verified = 0 THEN 1 ELSE 0 END` inside the CTE, then `SUM(...)` in the outer query.",
+    "starterSql": "SELECT COUNT(*) AS total_lcs\nFROM lc_applications;",
+    "solutionSql": "WITH compliance_flags AS (\n    SELECT la.lc_id,\n           la.status,\n           la.kyc_verified,\n           (SELECT COUNT(*) FROM lc_audit_logs lg WHERE lg.lc_id = la.lc_id) AS log_entries,\n           CASE\n               WHEN la.status IN ('APPROVED', 'SETTLED') AND la.kyc_verified = 0 THEN 1\n               ELSE 0\n           END AS kyc_violation_flag\n    FROM lc_applications la\n)\nSELECT COUNT(*) AS total_lcs,\n       SUM(kyc_violation_flag) AS kyc_violations,\n       SUM(CASE WHEN log_entries = 0 THEN 1 ELSE 0 END) AS missing_audit_trails\nFROM compliance_flags;",
+    "expectedColumns": [
+      "total_lcs",
+      "kyc_violations",
+      "missing_audit_trails"
+    ],
+    "expectedMinRows": 1,
+    "requiredRowIncludes": {
+      "total_lcs": 4,
+      "kyc_violations": 0,
+      "missing_audit_trails": 0
+    },
+    "dialectNote": "`CASE WHEN ... THEN 1 ELSE 0 END` inside `SUM(...)` is the universal portable way to compute conditional counts across SQLite, MySQL, and SQL Server (unlike PostgreSQL `COUNT(*) FILTER`).",
+    "memoryTip": "Zero-defect compliance assertion: expect `kyc_violations = 0` AND `missing_audit_trails = 0`."
+  },
+  {
+    "id": "sql-12",
+    "stageId": "stage-4",
+    "level": "Advanced",
+    "title": "ADV-SQL-04: BUG-204 Arithmetic Invariant Audit on SAVE10 Bookings",
+    "domain": "Car Rental",
+    "prompt": "Audit every `SAVE10` booking in `rental_bookings` (`UPPER(TRIM(promo_code)) = 'SAVE10'`) and verify the `BUG-204` arithmetic rule: `SAVE10` discounts 10% of `base_fare_inr` ONLY (never `insurance_fee_inr`). Return `booking_id`, `base_fare_inr`, `insurance_fee_inr`, `discount_inr`, `total_inr`, `expected_save10_discount_inr`, and `expected_total_inr`.",
+    "hint": "Compute `CAST(ROUND(base_fare_inr * 0.10) AS INTEGER) AS expected_save10_discount_inr` and verify `total_inr = (base_fare_inr + insurance_fee_inr - CAST(ROUND(base_fare_inr * 0.10) AS INTEGER))`.",
+    "starterSql": "SELECT booking_id, base_fare_inr, insurance_fee_inr, discount_inr, total_inr\nFROM rental_bookings\nWHERE promo_code = 'SAVE10';",
+    "solutionSql": "SELECT booking_id,\n       base_fare_inr,\n       insurance_fee_inr,\n       discount_inr,\n       total_inr,\n       CAST(ROUND(base_fare_inr * 0.10) AS INTEGER) AS expected_save10_discount_inr,\n       (base_fare_inr + insurance_fee_inr - CAST(ROUND(base_fare_inr * 0.10) AS INTEGER)) AS expected_total_inr\nFROM rental_bookings\nWHERE UPPER(TRIM(promo_code)) = 'SAVE10'\n  AND total_inr = (base_fare_inr + insurance_fee_inr - CAST(ROUND(base_fare_inr * 0.10) AS INTEGER));",
+    "expectedColumns": [
+      "booking_id",
+      "base_fare_inr",
+      "insurance_fee_inr",
+      "discount_inr",
+      "total_inr",
+      "expected_save10_discount_inr",
+      "expected_total_inr"
+    ],
+    "expectedMinRows": 1,
+    "requiredRowIncludes": {
+      "booking_id": "BK-1001",
+      "expected_save10_discount_inr": 660,
+      "expected_total_inr": 6990
+    },
+    "dialectNote": "In SQL Server `ROUND(val, 0)` requires the precision argument (`0`) and `CAST(... AS INT)`; SQLite and MySQL allow 1-argument `ROUND(val)`. `CAST(... AS SIGNED)` is used in MySQL for integer casting.",
+    "memoryTip": "BUG-204 Invariant: `discount = ROUND(base_fare * 0.10)`, NEVER `(base_fare + insurance) * 0.10`!"
+  }
+]

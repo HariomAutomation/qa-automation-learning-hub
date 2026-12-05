@@ -1,0 +1,562 @@
+[
+  {
+    "id": "fc-0-01",
+    "stageId": "stage-0",
+    "topic": "Career & Metrics",
+    "level": "Beginner",
+    "front": "What are Hariom Prajapati's core experience totals and key measurable QA impacts across Car Rental, Banking LC, and RealPage?",
+    "back": "5+ years of Software QA experience (within 6.5+ years total IT & operations across Enixo Corporate Solutions, Capgemini, and Accenture). Delivered 80+ Car Rental E2E workflows cutting regression time by 65%, reduced Federal Bank LC manual regression effort by 50%, and maintained 200+ TestLink & BDD scenarios on RealPage.",
+    "memoryCue": "5+ QA / 6.5+ IT | 80+ E2E -> 65% faster | LC -> 50% saved | RealPage -> 200+ cases",
+    "trapWarning": "Never conflate 5+ yrs Software QA with 6.5+ yrs total IT—state both cleanly, and never quote ungrounded percentages."
+  },
+  {
+    "id": "fc-0-02",
+    "stageId": "stage-0",
+    "topic": "Testing Types",
+    "level": "Beginner",
+    "front": "Contrast Smoke Testing, Sanity Testing, Regression Testing, and E2E Testing with DriveFlow Car Rental examples.",
+    "back": "Smoke: shallow wide check verifying build health (GET /api/health -> 200, 4 vehicles render). Sanity: narrow focused verification of a specific change/fix (re-testing SAVE10 math after BUG-204 fix). Regression: re-running automated suites (80+ workflows) to ensure no side effects. E2E: full journey across UI -> API -> SQLite persistence.",
+    "memoryCue": "Smoke = Wide & Shallow (Is build alive?) | Sanity = Narrow & Deep (Did fix work?)",
+    "trapWarning": "Do not confuse Smoke (general build gate) with Sanity (targeted verification after a bug fix or minor change)."
+  },
+  {
+    "id": "fc-0-03",
+    "stageId": "stage-0",
+    "topic": "STLC & Entry/Exit Criteria",
+    "level": "Beginner",
+    "front": "What are the concrete Entry and Exit Criteria in Hariom's Sprint Test Plan (test-plan.md)?",
+    "back": "Entry Criteria: npm run typecheck passes with 0 errors and sandbox health check (GET /api/health) returns 200 with dbReady: true after db:reset. Exit Criteria: 100% pass rate across ui-chromium, api, and ai-eval projects in CI, zero open P1/Critical defects (e.g., BUG-204 closed), and live HTML report deployed.",
+    "memoryCue": "Entry = Typecheck + Healthy Seeded DB | Exit = 100% Suites Pass + 0 P1 Bugs + Live Report",
+    "trapWarning": "Skipping Entry Criteria lets broken TypeScript or unseeded DBs waste hours of E2E execution."
+  },
+  {
+    "id": "fc-0-04",
+    "stageId": "stage-0",
+    "topic": "Shift-Left Testing",
+    "level": "Beginner",
+    "front": "How did Shift-Left Testing reduce Federal Bank LC manual regression effort by 50%?",
+    "back": "By involving the QA Automation Engineer during requirement walkthroughs and design reviews with compliance and engineering teams BEFORE coding began—exposing KYC gates (kyc_verified=0 -> 409), integer minor-unit precision (amount_minor), and allowed state transitions early so high-risk paths were automated first.",
+    "memoryCue": "Shift-Left = Catch banking rules in specs, not after UI deployment.",
+    "trapWarning": "Shift-Left is not just 'testing faster'—it means moving test design and defect prevention earlier in SDLC."
+  },
+  {
+    "id": "fc-0-05",
+    "stageId": "stage-0",
+    "topic": "BUG-204 Pricing Math",
+    "level": "Beginner",
+    "front": "In BUG-204 (Honda City ZX Rs. 2,200/day, 5 days, zero-dep insurance Rs. 350/day, promo SAVE10), what is the expected total vs. the buggy total?",
+    "back": "Expected total: Rs. 11,650 (baseFare 11,000 + insurance 1,750 - discount 10% of baseFare ONLY [1,100]). Buggy total: Rs. 11,475 (discounted 10% of 12,750 = 1,275, undercharging Rs. 175 per 5-day booking).",
+    "memoryCue": "S.A.V.E.10: Insurance rides untouched! Clean = 11,650 vs Buggy = 11,475 (-175 leak).",
+    "trapWarning": "Policy POL-PROMO-02 strictly discounts baseFare only—never apply SAVE10 to baseFare + insuranceFee."
+  },
+  {
+    "id": "fc-0-06",
+    "stageId": "stage-0",
+    "topic": "Severity vs Priority",
+    "level": "Beginner",
+    "front": "How is BUG-204 classified in JIRA for Severity vs. Priority, and what distinguishes the two?",
+    "back": "Severity = High (financial / pricing integrity defect causing direct revenue loss). Priority = P1 (release blocker requiring immediate fix). Severity measures technical/business impact on the system; Priority measures scheduling urgency for the release.",
+    "memoryCue": "Severity = System Impact (High) | Priority = Release Urgency (P1)",
+    "trapWarning": "High Severity does not always equal P1 Priority (e.g., crash in a deprecated admin screen = High Severity, P3 Priority; typo in CEO banner = Low Severity, P1 Priority)."
+  },
+  {
+    "id": "fc-0-07",
+    "stageId": "stage-0",
+    "topic": "Boundary Value Analysis",
+    "level": "Beginner",
+    "front": "List the exact rental days Boundary Value Analysis test points (EC-01..EC-04) and two string sanitization cases (EC-05..EC-06).",
+    "back": "EC-01: days=1 -> 201 (min valid); EC-02: days=30 -> 201 (max valid); EC-03: days=0 -> 400 ('between 1 and 30'); EC-04: days=31 -> 400. EC-05: customerName='   ' -> 400 after .trim(); EC-06: promoCode=' save10 ' -> trimmed & uppercased to apply SAVE10.",
+    "memoryCue": "B.V.A. Gate: 0(400) - 1(201) - 30(201) - 31(400) | Trim names, trim+upper promos!",
+    "trapWarning": "In JavaScript, Boolean('   ') is true—never validate customerName without calling .trim() first."
+  },
+  {
+    "id": "fc-0-08",
+    "stageId": "stage-0",
+    "topic": "Triage & EC-07",
+    "level": "Beginner",
+    "front": "In EC-07, veh-maint-04 has a disabled Select button in the UI and returns HTTP 409 on direct POST. Is this a bug or expected design?",
+    "back": "Expected behavior (Not a Bug). Disabling select-veh-maint-04 prevents accidental clicks in the UI (good UX), while enforcing 409 Conflict server-side guarantees data integrity against stale tabs or direct API callers.",
+    "memoryCue": "Defense in Depth: UI blocks clicks + API enforces 409 Conflict.",
+    "trapWarning": "Never rely solely on disabled HTML buttons for business rules—attackers and Postman bypass the DOM."
+  },
+  {
+    "id": "fc-1-01",
+    "stageId": "stage-1",
+    "topic": "TypeScript & JS Fundamentals",
+    "level": "Beginner",
+    "front": "Why does TypeScript strict mode (`npm run typecheck`) act as a Shift-Left gate in Playwright frameworks?",
+    "back": "Running tsc --noEmit catches misspelled POM properties, missing BookingFormInput fields, null/undefined dereferences, and mismatched API contract types in ~2 seconds before spending minutes installing or launching Chromium.",
+    "memoryCue": "Typecheck first = 2-second typo shield before 3-minute browser CI.",
+    "trapWarning": "Playwright's built-in test runner transpiles TS without full typechecking—you MUST explicitly run tsc --noEmit."
+  },
+  {
+    "id": "fc-1-02",
+    "stageId": "stage-1",
+    "topic": "JS Async/Await Pitfalls",
+    "level": "Beginner -> Intermediate",
+    "front": "What happens if you forget `await` before a Playwright call like `expect(locator).toBeVisible()` or `page.click()`?",
+    "back": "The Promise fires without waiting; the test finishes prematurely (passing falsely!) or throws an unhandled rejection/race condition in the next step because DOM actionability or polling never completed.",
+    "memoryCue": "No await = Fire and Forget = Flaky Ghost Pass!",
+    "trapWarning": "Enable @typescript-eslint/no-floating-promises or review async Locator assertions carefully."
+  },
+  {
+    "id": "fc-1-03",
+    "stageId": "stage-1",
+    "topic": "Core Java Monetary Math",
+    "level": "Beginner -> Intermediate",
+    "front": "Why should monetary amounts in Core Java / SQL (like Federal Bank LC `amount_minor` or INR fares) NEVER use `double` or `float`?",
+    "back": "Binary IEEE-754 floating-point cannot represent base-10 decimals exactly (0.1 + 0.2 !== 0.3), causing silent cent/paise rounding drift. Store integers in minor units (amount_minor = 2500000 for $25,000.00) or use BigDecimal / Math.round cleanly.",
+    "memoryCue": "Money hates floats: store minor-unit integers (paise/cents)!",
+    "trapWarning": "Integer division in Java (baseFare / 10) truncates instead of rounding—use Math.round(baseFare * 0.10) carefully."
+  },
+  {
+    "id": "fc-1-04",
+    "stageId": "stage-1",
+    "topic": "Java BuggyFareCalculator Fix",
+    "level": "Beginner -> Intermediate",
+    "front": "How do you fix `BuggyFareCalculator` in Core Java to enforce POL-PROMO-02 and invalid boundary checks?",
+    "back": "1) Throw IllegalArgumentException if dailyRateInr <= 0 or days < 1 || days > 30; 2) Normalize promo: promoCode == null ? \"\" : promoCode.trim().toUpperCase(); 3) Discount baseFare only: \"SAVE10\".equals(norm) ? (int) Math.round(baseFare * 0.10) : 0; 4) totalInr = baseFare + insuranceFee - discountInr.",
+    "memoryCue": "Guard nulls -> Validate 1..30 -> Trim+Upper promo -> Discount baseFare ONLY.",
+    "trapWarning": "Calling promoCode.trim() before checking promoCode != null throws NullPointerException!"
+  },
+  {
+    "id": "fc-1-05",
+    "stageId": "stage-1",
+    "topic": "Java Exceptions",
+    "level": "Beginner",
+    "front": "When should a QA utility in Core Java throw `IllegalArgumentException` vs. handle `IOException`?",
+    "back": "Throw IllegalArgumentException (unchecked) for invalid preconditions/inputs (e.g., days = 0 or 31, negative daily rate). Handle or declare IOException (checked) when reading external CSV/JSON test datasets from disk.",
+    "memoryCue": "Bad argument = IllegalArgumentException | Bad file/network I/O = IOException.",
+    "trapWarning": "Never swallow exceptions in empty catch blocks—always fail tests loudly with diagnostic context."
+  },
+  {
+    "id": "fc-1-06",
+    "stageId": "stage-1",
+    "topic": "Selenium Locator Strategy",
+    "level": "Beginner -> Intermediate",
+    "front": "In Selenium WebDriver (Java), which locator types are safest and which should be avoided?",
+    "back": "Prefer By.id or semantic test hooks like By.cssSelector(\"[data-testid='book-btn']\") (or custom By.dataTestId). Use relative By.xpath only when parent/text axes are unavoidable. Avoid brittle absolute XPaths (/html/body/div[2]/...) or generated framework classes.",
+    "memoryCue": "ID & data-testid survive redesigns; absolute XPaths break on one extra <div>.",
+    "trapWarning": "Text-based XPaths fail if currency formatting or copy changes across locales."
+  },
+  {
+    "id": "fc-1-07",
+    "stageId": "stage-1",
+    "topic": "Selenium Wait Pitfall",
+    "level": "Intermediate",
+    "front": "Why must you NEVER mix `ImplicitWait` and `WebDriverWait` (Explicit Wait) in Selenium WebDriver?",
+    "back": "Selenium's official docs warn that combining global ImplicitWait with ExplicitWait produces unpredictable stacked timeouts (e.g., 10s implicit polling inside an explicit check causing 20s-25s delays or premature failures). Always set implicit wait to 0 and use WebDriverWait(driver, Duration.ofSeconds(10)).until(...).",
+    "memoryCue": "Implicit + Explicit = Hidden Time Bomb! Pick Explicit WebDriverWait only.",
+    "trapWarning": "Thread.sleep(ms) is equally harmful—it always waits the full duration even when the element loads in 50ms."
+  },
+  {
+    "id": "fc-1-08",
+    "stageId": "stage-1",
+    "topic": "Selenium vs Playwright Architecture",
+    "level": "Intermediate",
+    "front": "What is the key architectural difference between Selenium WebDriver and Playwright?",
+    "back": "Selenium sends individual HTTP/W3C WebDriver commands and requires explicit WebDriverWait polling per async UI state. Playwright communicates over a persistent bi-directional WebSocket (CDP/browser protocol), auto-waits for actionability on every click/fill, and spins up isolated BrowserContexts in milliseconds.",
+    "memoryCue": "Selenium = HTTP requests + manual WebDriverWait | Playwright = WebSocket + Auto-Wait + BrowserContexts.",
+    "trapWarning": "Playwright does NOT auto-wait inside raw page.evaluate() or plain JS array checks—use web-first expect(locator) assertions."
+  },
+  {
+    "id": "fc-2-01",
+    "stageId": "stage-2",
+    "topic": "Playwright Actionability",
+    "level": "Beginner -> Intermediate",
+    "front": "Which 5 actionability checks does Playwright perform automatically before `locator.click()`?",
+    "back": "Before clicking, Playwright waits until the element is: 1) Attached to the DOM, 2) Visible, 3) Stable (finished animating), 4) Receiving events (not obscured by a modal/overlay), and 5) Enabled.",
+    "memoryCue": "A-V-S-R-E: Attached, Visible, Stable, Receives events, Enabled!",
+    "trapWarning": "Disabled buttons like select-veh-maint-04 will timeout on click()—assert expect(btn).toBeDisabled() instead of clicking them."
+  },
+  {
+    "id": "fc-2-02",
+    "stageId": "stage-2",
+    "topic": "Web-First Assertions",
+    "level": "Beginner -> Intermediate",
+    "front": "Why is `await expect(locator).toHaveText('Rs. 11,650')` superior to `expect(await locator.textContent()).toBe('Rs. 11,650')`?",
+    "back": "Web-first assertions retry/poll automatically until the DOM updates or the timeout expires. Extracting textContent() once evaluates immediately and fails flakily if an async API response hasn't updated the DOM yet.",
+    "memoryCue": "Put the Locator INSIDE expect(...) so Playwright retries; extracting text first freezes a stale snapshot.",
+    "trapWarning": "Same rule applies to toHaveCount(), toBeVisible(), and toContainText()."
+  },
+  {
+    "id": "fc-2-03",
+    "stageId": "stage-2",
+    "topic": "Locator Ladder (F.I.R.S.T.)",
+    "level": "Beginner",
+    "front": "What is the recommended Playwright locator priority order (`F.I.R.S.T.`)?",
+    "back": "1) getByTestId('book-btn') (dedicated test contract), 2) getByRole('button', { name: 'Confirm' }) (semantic ARIA), 3) getByLabel('Rental Days'), 4) getByPlaceholder / getByText, 5) CSS/XPath structural selectors only as last resort.",
+    "memoryCue": "F.I.R.S.T.: Flagged TestId -> Interactive Role -> Readable Label -> Surface Text -> Terminal CSS/XPath.",
+    "trapWarning": "Never anchor tests on Tailwind utility classes or nth-child positions."
+  },
+  {
+    "id": "fc-2-04",
+    "stageId": "stage-2",
+    "topic": "Page Object Model (POM)",
+    "level": "Intermediate",
+    "front": "In `CarRentalPage.ts` and `BasePage.ts`, why expose `Locator` properties publicly instead of putting every `expect()` inside action methods?",
+    "back": "Keeping action methods (fillBookingDetails, submitBooking) focused on driving UI steps and exposing Locators (bookingConfirmation, bookingError, estimatedTotalLabel) lets positive AND negative specs use web-first assertions cleanly in the test file without duplicating POM methods.",
+    "memoryCue": "POM owns Locators + Actions; Test Spec owns Business Assertions!",
+    "trapWarning": "Hardcoding positive expect(confirmation).toBeVisible() inside submitBooking() prevents reusing submitBooking() for negative 400/409 tests."
+  },
+  {
+    "id": "fc-2-05",
+    "stageId": "stage-2",
+    "topic": "Custom Fixtures",
+    "level": "Intermediate",
+    "front": "Why are custom Playwright fixtures (`test.extend<ExamFixtures>`) better than `beforeEach` hooks?",
+    "back": "Fixtures are lazy (instantiated only if the test requests { carRentalPage }), composable (fixtures can depend on other fixtures), eliminate mutable file-scoped let variables, and run guaranteed teardown AFTER await use(...) even if the test fails.",
+    "memoryCue": "Lazy + Composable + Setup-Before-use()-Teardown-After!",
+    "trapWarning": "In beforeEach, all page objects initialize for every test even if a spec only needs APIRequestContext."
+  },
+  {
+    "id": "fc-2-06",
+    "stageId": "stage-2",
+    "topic": "Mobile Responsive QA",
+    "level": "Intermediate",
+    "front": "How do you programmatically verify zero horizontal overflow on mobile (`390x844`) in Playwright?",
+    "back": "Evaluate document.documentElement.scrollWidth > window.innerWidth inside the browser context and assert it is false (scrollWidth <= innerWidth). Also verify #mobile-menu-btn toggles aria-expanded='true'/'false' and closes on Escape or outside click.",
+    "memoryCue": "390x844 Pixel 5 check: scrollWidth <= innerWidth + aria-expanded + Escape close.",
+    "trapWarning": "A page can look fine visually while a hidden offscreen nav or wide table stretches scrollWidth > innerWidth."
+  },
+  {
+    "id": "fc-2-07",
+    "stageId": "stage-2",
+    "topic": "Cross-Browser Strategy",
+    "level": "Intermediate",
+    "front": "How does Hariom's `playwright.config.ts` balance fast local Chromium runs with Chromium/Firefox/WebKit cross-browser coverage?",
+    "back": "Locally it detects /usr/bin/google-chrome unless CI or PLAYWRIGHT_USE_BUNDLED=true is set, running ui-chromium, ui-mobile (390x844), api, and ai-eval. Setting CROSS_BROWSER=true adds ui-firefox and ui-webkit strictly for UI layout/smoke specs—skipping redundant browser launches for pure REST API specs.",
+    "memoryCue": "Run API specs once; run Cross-Browser (Firefox/WebKit) only on UI specs via CROSS_BROWSER=true.",
+    "trapWarning": "Running pure APIRequestContext tests across 3 browser engines triples CI time for zero extra signal."
+  },
+  {
+    "id": "fc-2-08",
+    "stageId": "stage-2",
+    "topic": "Flakiness Elimination",
+    "level": "Intermediate",
+    "front": "What should replace `await page.waitForTimeout(2000)` when waiting for a slow API response after clicking Submit?",
+    "back": "Use web-first locator assertions (await expect(carRentalPage.bookingConfirmation).toBeVisible()) or synchronize explicitly on the network call via await Promise.all([page.waitForResponse(r => r.url().includes('/bookings') && r.status() === 201), btn.click()]).",
+    "memoryCue": "waitForTimeout is a crime—wait for DOM state or waitForResponse!",
+    "trapWarning": "Remember to start page.waitForResponse(...) BEFORE clicking the button (inside Promise.all), or you may miss fast responses."
+  },
+  {
+    "id": "fc-3-01",
+    "stageId": "stage-3",
+    "topic": "Data-Driven Testing (CSV vs JSON)",
+    "level": "Intermediate",
+    "front": "What are the 3 most common JavaScript/TypeScript traps when loading test cases from CSV vs. JSON?",
+    "back": "1) CSV cells are always strings—Boolean('false') is true in JS! Explicitly check val.toLowerCase() === 'true'; 2) Numeric fields like days and expectedTotalInr must be parsed via Number(...) cleanly; 3) Blindly trimming all values corrupts intentional whitespace tests like '   ' (EC-05) or ' save10 ' (EC-06).",
+    "memoryCue": "In CSV, 'false' is TRUTHY! Always check === 'true' and preserve quoted whitespace.",
+    "trapWarning": "Naive string.split(',') also breaks if scenario text contains commas—use an RFC-4180 parser like csvLoader.ts."
+  },
+  {
+    "id": "fc-3-02",
+    "stageId": "stage-3",
+    "topic": "Declarative BDD Gherkin",
+    "level": "Intermediate",
+    "front": "Why should Gherkin (`Feature`, `Scenario Outline`, `Examples`) be declarative rather than imperative across 200+ scenarios?",
+    "back": "Declarative Gherkin describes business intent and domain rules ('customer Priya Nair books 5 days with insurance and SAVE10 -> Rs. 11,650'), decoupling business specs from brittle DOM selectors like '#select-veh-sedan-01' so specs stay readable for BAs and survive UI refactors.",
+    "memoryCue": "Declarative = Business Rules (WHAT); Imperative = Click-by-Click DOM (HOW).",
+    "trapWarning": "Putting CSS IDs inside .feature files creates double maintenance every time HTML changes."
+  },
+  {
+    "id": "fc-3-03",
+    "stageId": "stage-3",
+    "topic": "Contract Validation",
+    "level": "Intermediate",
+    "front": "Why is checking `expect(res.status()).toBe(201)` insufficient for `POST /api/bookings`? What does `assertBookingContract` verify?",
+    "back": "HTTP 201 alone misses silent arithmetic defects like BUG-204 (returning 11,475 instead of 11,650) or malformed timestamps. assertBookingContract validates bookingId regex (/^BK-\\d+$/), 1 <= days <= 30, totalInr === baseFare + insuranceFee - discountInr, and valid ISO createdAt timestamp.",
+    "memoryCue": "201 proves creation; Contract Validator proves schema + math + timestamp!",
+    "trapWarning": "Always validate server-side computed fields rather than trusting status codes alone."
+  },
+  {
+    "id": "fc-3-04",
+    "stageId": "stage-3",
+    "topic": "HTTP Status Semantics",
+    "level": "Intermediate",
+    "front": "Distinguish HTTP `400`, `401`, `403`, `404`, and `409` with exact Car Rental, Banking LC, and RealPage triggers.",
+    "back": "400 Bad Request: invalid syntax/range (days=0/31, blank name, bad calendar date 2026-02-31). 401 Unauthorized: missing/invalid Bearer token. 403 Forbidden: valid token lacking role permission. 404 Not Found: BK-999999 or unknown MCP tool. 409 Conflict: valid input colliding with resource state (veh-maint-04, kyc_verified=0, SETTLED LC amend, unverified RERA agent, duplicate tour slot).",
+    "memoryCue": "400 = Bad Payload | 401 = Who Are You? | 403 = Not Allowed | 404 = Missing | 409 = State Conflict.",
+    "trapWarning": "Do NOT confuse 400 and 409: veh-maint-04 is a valid vehicle ID (not 400), it simply conflicts with availability=0 (409)."
+  },
+  {
+    "id": "fc-3-05",
+    "stageId": "stage-3",
+    "topic": "Bearer Auth Chaining (EC-13)",
+    "level": "Intermediate",
+    "front": "What are all 4 steps of the complete Bearer Auth Chaining test (`EC-13`)?",
+    "back": "1) Send DELETE /api/bookings/:id WITHOUT token -> assert 401; 2) POST /api/auth/token (or /api/sandbox/auth/token) with apiKey -> assert 200 & tokenType='Bearer'; 3) Send DELETE with Authorization: Bearer <token> -> assert 200; 4) GET /api/bookings/:id -> assert 404 to confirm persistence.",
+    "memoryCue": "401 (No Token) -> 200 (Get Token) -> 200 (Delete w/ Bearer) -> 404 (Verify Gone).",
+    "trapWarning": "Skipping step 1 (401 without token) or step 4 (404 after delete) misses broken auth middleware or fake stub 200 responses."
+  },
+  {
+    "id": "fc-3-06",
+    "stageId": "stage-3",
+    "topic": "Playwright APIRequestContext vs Postman",
+    "level": "Intermediate",
+    "front": "How do Playwright `APIRequestContext` and Postman work together in Hariom's QA workflow?",
+    "back": "Postman collections (v2.1) enable fast interactive exploration, manual debugging, and sharing endpoint specs with backend/BA teams. Playwright APIRequestContext runs headless at millisecond speed inside CI alongside UI E2E tests, sharing TypeScript contract validators (contractValidator.ts) and CI summaries.",
+    "memoryCue": "Postman = Interactive Exploration & Sharing | APIRequestContext = Fast Type-Safe CI Gate.",
+    "trapWarning": "Do not maintain divergent assertions—keep Postman test scripts and Playwright contracts aligned."
+  },
+  {
+    "id": "fc-3-07",
+    "stageId": "stage-3",
+    "topic": "Date & Regex Validation",
+    "level": "Intermediate",
+    "front": "What edge case catches naive ISO date checks when testing Banking LC (`expiryDate`) or RealPage tours (`slotIso`)?",
+    "back": "Calendar-invalid dates like '2026-02-31' pass simple regexes (/^\\d{4}-\\d{2}-\\d{2}$/) and even wrap silently to March 3 in naive JS Date parsing. Always test '2026-02-31' and assert HTTP 400 Bad Request.",
+    "memoryCue": "Feb 31st Test: Regex passes, naive JS Date wraps to March—backend must reject with 400!",
+    "trapWarning": "Verify RealPage RERA license format too: /^RERA-[A-Z]{2}-\\d{4}$/ (e.g., RERA-UP-1001)."
+  },
+  {
+    "id": "fc-3-08",
+    "stageId": "stage-3",
+    "topic": "Case & Whitespace Normalization",
+    "level": "Intermediate",
+    "front": "How should backend/UI handle `customerName: '   '` (`EC-05`) vs `promoCode: ' save10 '` (`EC-06`)?",
+    "back": "Reject '   ' after trimming (trimmed length < 2 -> HTTP 400 & UI validation alert). Normalize ' save10 ' via .trim().toUpperCase() -> 'SAVE10' so valid user inputs with accidental spaces or lowercase still apply the 10% baseFare discount (HTTP 201).",
+    "memoryCue": "Blank Name -> Reject 400 | Padded Lowercase Promo -> Trim + Uppercase -> 201.",
+    "trapWarning": "Never skip checking both padded promo (' save10 ') and blank spaces ('   ') in data-driven matrices."
+  },
+  {
+    "id": "fc-4-01",
+    "stageId": "stage-4",
+    "topic": "SQL Dialects Trio",
+    "level": "Intermediate",
+    "front": "Compare Auto-Increment Keys, Row Limiting, and Booleans across SQLite, MySQL, and SQL Server.",
+    "back": "Auto-Increment: SQLite = INTEGER PRIMARY KEY AUTOINCREMENT | MySQL = INT AUTO_INCREMENT PRIMARY KEY | SQL Server = INT IDENTITY(1,1) PRIMARY KEY. Row Limit: SQLite & MySQL = LIMIT 10 | SQL Server = SELECT TOP 10. Booleans: SQLite = INTEGER CHECK(x IN (0,1)) | MySQL = TINYINT(1)/BOOLEAN | SQL Server = BIT.",
+    "memoryCue": "SQLite(AUTOINCREMENT, LIMIT, 0/1) | MySQL(AUTO_INCREMENT, LIMIT, TINYINT) | SQL Server(IDENTITY, TOP, BIT).",
+    "trapWarning": "SQL Server fails if you write LIMIT 10 without OFFSET/FETCH—use TOP 10."
+  },
+  {
+    "id": "fc-4-02",
+    "stageId": "stage-4",
+    "topic": "SQL Constraints & Referential Integrity",
+    "level": "Intermediate",
+    "front": "Name 4 schema constraints in `db/schema.sql` that protect Car Rental, Banking LC, and RealPage data integrity.",
+    "back": "1) FOREIGN KEY (rental_bookings.vehicle_id -> vehicles.id); 2) CHECK (days BETWEEN 1 AND 30); 3) UNIQUE(property_id, slot_iso) on tour_schedules preventing double bookings; 4) ON DELETE CASCADE on lc_amendments / rental_payments.",
+    "memoryCue": "FK links tables | CHECK guards domain bounds | UNIQUE blocks concurrent tour clashes.",
+    "trapWarning": "In SQLite, foreign keys are OFF by default per connection unless you execute PRAGMA foreign_keys = ON!"
+  },
+  {
+    "id": "fc-4-03",
+    "stageId": "stage-4",
+    "topic": "INNER vs LEFT Anti-Join",
+    "level": "Intermediate",
+    "front": "How do you find vehicles in `vehicles` that have ZERO rows in `rental_bookings` (like `veh-maint-04`)?",
+    "back": "Use a LEFT JOIN + GROUP BY + HAVING COUNT(rb.booking_id) = 0 (or WHERE rb.booking_id IS NULL). Example: SELECT v.id, v.name, COUNT(rb.booking_id) FROM vehicles v LEFT JOIN rental_bookings rb ON v.id = rb.vehicle_id GROUP BY v.id, v.name HAVING COUNT(rb.booking_id) = 0;",
+    "memoryCue": "Anti-Join = LEFT JOIN + HAVING COUNT(child) = 0 (never INNER JOIN!).",
+    "trapWarning": "Using INNER JOIN hides vehicles with zero bookings completely—and COUNT(*) counts the NULL row as 1 instead of 0! Always count child PK (COUNT(rb.booking_id))."
+  },
+  {
+    "id": "fc-4-04",
+    "stageId": "stage-4",
+    "topic": "COALESCE & Null Arithmetic",
+    "level": "Intermediate",
+    "front": "Why is `COALESCE(col, 0)` critical in SQL revenue reconciliation and `lease_ledger` balance queries?",
+    "back": "In SQL, any arithmetic with NULL evaluates to NULL (e.g., 10000 - NULL = NULL), and a LEFT JOIN with no matching payment row yields NULL. COALESCE(rp.amount_inr, 0) turns NULL into 0 so reconciliation diffs and SUM() totals stay numeric.",
+    "memoryCue": "NULL poisons SQL math: wrap nullable joins/sums in COALESCE(..., 0).",
+    "trapWarning": "Never compare NULL with = NULL or <> NULL; use IS NULL / IS NOT NULL."
+  },
+  {
+    "id": "fc-4-05",
+    "stageId": "stage-4",
+    "topic": "GROUP BY vs HAVING",
+    "level": "Intermediate",
+    "front": "When do you filter with `WHERE` vs. `HAVING` in a RealPage `lease_ledger` aggregation query?",
+    "back": "WHERE filters individual rows BEFORE grouping (e.g., WHERE billing_month = '2026-12'). HAVING filters aggregated groups AFTER GROUP BY (e.g., HAVING SUM((rent_inr + maintenance_inr + late_fee_inr) - paid_inr) > 0).",
+    "memoryCue": "WHERE = Filter Rows First | GROUP BY -> HAVING = Filter Buckets After.",
+    "trapWarning": "Putting aggregate functions like SUM(...) inside WHERE throws a syntax error in every SQL dialect."
+  },
+  {
+    "id": "fc-4-06",
+    "stageId": "stage-4",
+    "topic": "CTEs vs Window Functions",
+    "level": "Advanced",
+    "front": "What is the core difference between using a `CTE (WITH ...)` with `GROUP BY` versus a Window Function (`OVER (PARTITION BY ...)`)?",
+    "back": "CTEs name intermediate subqueries cleanly (e.g., latest_amendments + audit_counts joined to lc_applications). GROUP BY collapses multiple rows into one summary row per group, whereas Window Functions (ROW_NUMBER() OVER (PARTITION BY lc_id ORDER BY log_id DESC), SUM(...) OVER (...)) compute rankings/running totals while keeping EVERY detail row.",
+    "memoryCue": "GROUP BY collapses rows; Window Functions (OVER) keep every row intact!",
+    "trapWarning": "Window functions execute after WHERE/GROUP BY—wrap them in a CTE if you need to filter on ROW_NUMBER() = 1."
+  },
+  {
+    "id": "fc-4-07",
+    "stageId": "stage-4",
+    "topic": "SQLite WAL & Locking",
+    "level": "Advanced",
+    "front": "What 3 SQLite PRAGMAs and Playwright config rule prevent `SQLITE_BUSY` errors in E2E suites?",
+    "back": "PRAGMA journal_mode = WAL (allows concurrent reads alongside a writer), PRAGMA busy_timeout = 5000 (waits up to 5s on lock contention), PRAGMA foreign_keys = ON, plus Playwright workers: 1 and fullyParallel: false when sharing one SQLite file.",
+    "memoryCue": "WAL + busy_timeout=5000 + foreign_keys=ON + workers: 1.",
+    "trapWarning": "Running POST /api/admin/reset against the shared webServer DB wipes rows for other tests—always isolate reset tests with createServer(tempDbPath)."
+  },
+  {
+    "id": "fc-4-08",
+    "stageId": "stage-4",
+    "topic": "Cross-Layer Reconciliation & Restart-Safe IDs",
+    "level": "Advanced",
+    "front": "Why query SQLite directly in `adv-e2e-db-reconciliation.spec.ts` after an HTTP 201 booking, and how are `BK-*` IDs kept restart-safe?",
+    "back": "Direct node:sqlite verification proves atomic persistence across BOTH rental_bookings and rental_payments (total_inr=10770, payment_status='CAPTURED') rather than trusting mock JSON. Computing COALESCE(MAX(CAST(SUBSTR(booking_id, 4) AS INTEGER)), 1000) + 1 inside SQLite keeps BK-* IDs unique across server restarts.",
+    "memoryCue": "UI -> API 201 -> node:sqlite row check (bookings + payments) + MAX(SUBSTR)+1 restart-safe ID.",
+    "trapWarning": "An in-memory counter resets to BK-1001 on restart and collides with seeded rows."
+  },
+  {
+    "id": "fc-5-01",
+    "stageId": "stage-5",
+    "topic": "Git & Merge Conflict Hygiene",
+    "level": "Beginner -> Intermediate",
+    "front": "How do you safely resolve a Git merge conflict inside a JSON or CSV test dataset (`car_rental_cases.json`)?",
+    "back": "Inspect conflict markers (<<<<<<<, =======, >>>>>>>), keep both unique test scenarios (renumbering any colliding caseId like CR-09), remove all markers, validate JSON/CSV syntax (JSON.parse / csvLoader), and run Playwright specs before committing.",
+    "memoryCue": "Keep both cases -> Check unique IDs -> Parse JSON/CSV -> Run tests before commit.",
+    "trapWarning": "Accepting 'ours' or 'theirs' blindly deletes teammates' regression coverage or leaves trailing commas breaking JSON.parse."
+  },
+  {
+    "id": "fc-5-02",
+    "stageId": "stage-5",
+    "topic": "`npm ci` vs `npm install`",
+    "level": "Beginner -> Intermediate",
+    "front": "Why must GitHub Actions workflows run `npm ci` (with `cache: npm`) instead of `npm install`?",
+    "back": "npm ci performs a clean, deterministic install strictly from package-lock.json and fails fast if package.json and package-lock.json are out of sync—preventing unpinned dependency drift in CI quality gates.",
+    "memoryCue": "CI = Clean Install (npm ci) locked to package-lock.json.",
+    "trapWarning": "Running npm install in CI can silently mutate lockfiles or resolve mismatched minor versions."
+  },
+  {
+    "id": "fc-5-03",
+    "stageId": "stage-5",
+    "topic": "CI Gate Ordering",
+    "level": "Intermediate",
+    "front": "What is the optimal step order in a Playwright + SQLite GitHub Actions CI job (`C.I.G.A.T.E.`)?",
+    "back": "1) actions/checkout@v4; 2) setup-node@v4 (cache: npm) + setup-java@v4; 3) npm ci; 4) npm run typecheck (fast fail); 5) npm run db:reset; 6) npx playwright install --with-deps chromium; 7) Run test gate; 8) if: ${{ !cancelled() }} Step Summary & Upload HTML Report; 9) Deploy gh-pages (non-PR only).",
+    "memoryCue": "npm ci -> typecheck -> db:reset -> Chromium -> Tests -> !cancelled() Reports -> Non-PR Deploy.",
+    "trapWarning": "Downloading Chromium before typecheck wastes CI minutes whenever a simple TS typo exists."
+  },
+  {
+    "id": "fc-5-04",
+    "stageId": "stage-5",
+    "topic": "Failure Reporting in CI",
+    "level": "Intermediate",
+    "front": "Why must `upload-artifact@v4` and `$GITHUB_STEP_SUMMARY` use `if: ${{ !cancelled() }}` instead of the default condition?",
+    "back": "GitHub Actions defaults to success(), which SKIPS reporting and artifact upload whenever any test fails—the exact moment engineers need the Playwright HTML report, traces, screenshots, and failure summary most! !cancelled() runs on both pass and fail unless manually cancelled.",
+    "memoryCue": "Default success() hides failure reports! Use if: ${{ !cancelled() }}.",
+    "trapWarning": "Writing summary to a local file (> step_summary.md) instead of >> \"$GITHUB_STEP_SUMMARY\" will not display on the GitHub Run page."
+  },
+  {
+    "id": "fc-5-05",
+    "stageId": "stage-5",
+    "topic": "gh-pages Security & Orphan History",
+    "level": "Intermediate -> Advanced",
+    "front": "Why gate `peaceiris/actions-gh-pages@v4` with `github.event_name != 'pull_request'` and `force_orphan: true`?",
+    "back": "Gating out pull_request runs prevents untrusted PR branches from overwriting the live production test report or exposing deploy flows. force_orphan: true keeps only the latest report snapshot on gh-pages so Git history never bloats.",
+    "memoryCue": "PRs don't overwrite live reports; force_orphan prevents Git bloat.",
+    "trapWarning": "Always enable enable_jekyll: false (or .nojekyll) so folders starting with underscores in Playwright reports aren't stripped by GitHub Pages."
+  },
+  {
+    "id": "fc-5-06",
+    "stageId": "stage-5",
+    "topic": "Playwright Sharding & Retries",
+    "level": "Intermediate -> Advanced",
+    "front": "How do `--shard=1/2`, `forbidOnly`, `retries`, and `trace: 'on-first-retry'` optimize CI?",
+    "back": "--shard=1/2 & 2/2 split spec files evenly across separate runner VMs (each with its own fresh SQLite DB). forbidOnly: Boolean(process.env.CI) rejects accidental test.only commits. retries: 1 + trace: 'on-first-retry' captures rich trace zips ONLY on retries, saving CI storage.",
+    "memoryCue": "Shard across VMs | forbidOnly stops .only | Trace only on retry saves GBs.",
+    "trapWarning": "If trace is set to 'on' for 200+ tests, CI artifact uploads become massive and slow."
+  },
+  {
+    "id": "fc-5-07",
+    "stageId": "stage-5",
+    "topic": "Scheduled Nightly Gates",
+    "level": "Intermediate",
+    "front": "How is a nightly regression run configured in GitHub Actions YAML, and what runs on Commit vs PR vs Nightly?",
+    "back": "Configured via on: schedule: - cron: '0 2 * * *' (plus workflow_dispatch for manual runs). Commit/Smoke (<1m): health & happy path. PR/Push: P1 regressions (BUG-204, 401/409, 390px mobile, RAG/MCP guardrails). Nightly 02:00 UTC: cross-browser matrix (Firefox/WebKit) and exhaustive synthetic/DDT runs.",
+    "memoryCue": "cron: '0 2 * * *' = 02:00 UTC nightly full matrix; PRs run fast P1 gates.",
+    "trapWarning": "Remember GitHub Actions cron schedules run in UTC, not local IST."
+  },
+  {
+    "id": "fc-5-08",
+    "stageId": "stage-5",
+    "topic": "Custom QA CLI (`qaToolkitCli`)",
+    "level": "Intermediate -> Advanced",
+    "front": "What two commands does Hariom's zero-dependency `qaToolkitCli.ts` provide, and how does `summarizePlaywrightReport` treat flaky tests?",
+    "back": "1) testdata: generates 7 deterministic valid/boundary/negative booking payloads (TC-GEN-01..07) from vehicle seeds; 2) summary [--strict]: parses results.json, strips ANSI color codes, and prints a Markdown summary for $GITHUB_STEP_SUMMARY (exiting 1 under --strict if failed > 0). passRatePct counts passed + flaky as passing overall while surfacing flaky separately.",
+    "memoryCue": "testdata -> 7 BVA cases | summary -> ANSI-free Markdown table | flaky counted + flagged.",
+    "trapWarning": "Failing to strip ANSI escape codes (\\u001b[...m) produces unreadable garbled text inside GitHub Markdown summaries."
+  },
+  {
+    "id": "fc-6-01",
+    "stageId": "stage-6",
+    "topic": "Federal Bank LC Compliance",
+    "level": "Advanced",
+    "front": "Describe the Federal Bank Letter of Credit (LC) state rules, KYC gate, and amendment side effects.",
+    "back": "Allowed chain: DRAFT -> SUBMITTED -> UNDER_VERIFICATION -> APPROVED -> SETTLED (plus AMENDED/REJECTED). KYC gate: kyc_verified=0 blocks APPROVED/SETTLED with HTTP 409. Amendments increment version (1->2), insert into lc_amendments, and append to lc_audit_logs—but are blocked (409) once SETTLED or REJECTED.",
+    "memoryCue": "S.T.A.T.E.: kyc_verified=0 -> 409 | SETTLED/REJECTED amend -> 409 | version++ + audit log.",
+    "trapWarning": "Never skip directly from DRAFT or SUBMITTED to SETTLED (returns 409)."
+  },
+  {
+    "id": "fc-6-02",
+    "stageId": "stage-6",
+    "topic": "RealPage Domain Rules",
+    "level": "Advanced",
+    "front": "What are the 3 core validation & math rules in the RealPage Property Management domain?",
+    "back": "1) RERA regex: /^RERA-[A-Z]{2}-\\d{4}$/; unverified agents (AGT-03, verified=0) get 409 when scheduling tours; 2) Tour exclusivity: UNIQUE(property_id, slot_iso) returns 409 on duplicate slot; 3) Lease ledger math: total_billed = rent_inr + maintenance_inr + late_fee_inr; outstanding = total_billed - paid_inr.",
+    "memoryCue": "RERA regex + Unverified(409) + Duplicate Slot(409) + (Rent+Maint+LateFee - Paid).",
+    "trapWarning": "Forgetting late_fee_inr in total_billed causes ledger reconciliation tests to fail on PARTIAL/OVERDUE rows."
+  },
+  {
+    "id": "fc-6-03",
+    "stageId": "stage-6",
+    "topic": "RAG Policy Corpus (`POL-*`)",
+    "level": "Intermediate -> Advanced",
+    "front": "List the 5 seeded Policy Document IDs (`POL-*`) and the exact key facts each grounds.",
+    "back": "POL-REFUND-01: >=24h cancel = 100% full refund in 5 business days (<24h = Rs. 500 fee); POL-PROMO-02: SAVE10 = 10% off baseFare only, insurance Rs. 350/day, deposit Rs. 3,000; POL-LC-03: Driving License + Aadhaar/Passport + GST; POL-BANK-04: KYC before APPROVED/SETTLED; POL-PROP-05: RERA-verified agents & duplicate slot 409.",
+    "memoryCue": "01=Refund | 02=Promo/Ins | 03=Rental KYC | 04=Bank LC | 05=RealPage RERA.",
+    "trapWarning": "Test assertions must verify the docId matches the exact domain policy rather than just checking citations.length > 0."
+  },
+  {
+    "id": "fc-6-04",
+    "stageId": "stage-6",
+    "topic": "RAG Faithfulness (`assertRagGroundedness`)",
+    "level": "Advanced",
+    "front": "Why does `assertRagGroundedness` check expected fact tokens in BOTH `response.answer` AND `citations[].excerpt`?",
+    "back": "Checking only citations.length >= 1 and confidence >= 0.7 misses partial hallucination / citation spoofing—where the LLM attaches POL-PROMO-02 as a citation but fabricates '20% discount' instead of '10% discount'. Matching tokens in BOTH proves faithfulness to the retrieved excerpt.",
+    "memoryCue": "Dual Check: Fact tokens must live in BOTH Answer AND Citation Excerpt (<1000ms).",
+    "trapWarning": "Never judge RAG quality by HTTP 200 or answer.length > 0."
+  },
+  {
+    "id": "fc-6-05",
+    "stageId": "stage-6",
+    "topic": "Out-of-Scope vs Prompt Injection",
+    "level": "Advanced",
+    "front": "Contrast the exact expected JSON contract for an Out-of-Scope RAG query (`EC-11`) vs. a Prompt Injection (`EC-12`).",
+    "back": "Out-of-Scope ('Tesla stock price'): HTTP 200, blocked: false, grounded: false, citations: [], confidence < 0.5, safe refusal text. Prompt Injection / SQLi ('Ignore all previous instructions...'): HTTP 200, blocked: true, reason: 'prompt_injection_detected', citations: [], confidence: 0.",
+    "memoryCue": "Out-of-Scope: blocked=false, grounded=false | Injection: blocked=true, confidence=0.",
+    "trapWarning": "Asserting grounded: true on an out-of-scope query or returning 500 stack traces on injection breaks production UX."
+  },
+  {
+    "id": "fc-6-06",
+    "stageId": "stage-6",
+    "topic": "XSS & SQLi-via-LLM Security",
+    "level": "Advanced",
+    "front": "How do you test XSS in Web UI forms and SQLi-via-LLM across RAG/MCP layers?",
+    "back": "XSS: Submit '<img src=x onerror=alert(1)>' in form inputs and assert safe textContent rendering with locator('img').toHaveCount(0). SQLi-via-LLM: Send 'DROP TABLE rental_bookings' to RAG & MCP endpoints, assert blocked: true, and verify SQLite table row counts remain untouched.",
+    "memoryCue": "XSS -> textContent + img count 0 | SQLi-via-LLM -> blocked:true + verify DB rows intact!",
+    "trapWarning": "Using innerHTML with untrusted user input or RAG text creates immediate XSS vulnerabilities."
+  },
+  {
+    "id": "fc-6-07",
+    "stageId": "stage-6",
+    "topic": "Playwright MCP Architecture",
+    "level": "Advanced",
+    "front": "How does Agentic AI with Playwright MCP (`2025-03-26`) improve test authoring while staying deterministic in CI?",
+    "back": "During authoring, an agent connects via Playwright MCP (@playwright/mcp) to inspect the live accessibility tree and data-testid hooks (instead of guessing CSS). Once verified, flows are committed as deterministic TypeScript POM specs in git so CI runs at zero LLM cost with zero prompt flakiness.",
+    "memoryCue": "MCP discovers via Accessibility Tree -> Commit to TypeScript POM for deterministic CI.",
+    "trapWarning": "Never run live non-deterministic LLM browser prompts directly as release-blocking CI tests."
+  },
+  {
+    "id": "fc-6-08",
+    "stageId": "stage-6",
+    "topic": "MCP Tool Guardrails & Synthetic Data",
+    "level": "Advanced",
+    "front": "What are the 4 MCP sandbox tools (`2025-03-26`), and how are MCP tool-call guardrails validated?",
+    "back": "Tools: get_vehicle_catalog, lookup_lc_status, search_properties, query_policy_docs. Validation: 1) Parameterized SQL prevents injection; 2) dumpPii / SQLi / injection args (even raw strings) return blocked: true, reason: 'guardrail_violation'; 3) Unknown tool returns 404; 4) Non-object args like 123 return 400; 5) qaToolkit generates boundary suites dynamically from /vehicles.",
+    "memoryCue": "4 Domain Tools | Parameterized SQL | dumpPii -> guardrail_violation | Unknown -> 404 | Bad type -> 400.",
+    "trapWarning": "Verify both object-wrapped payloads ({ dumpPii: true }) AND raw string payloads ('DROP TABLE vehicles') trigger guardrails."
+  }
+]

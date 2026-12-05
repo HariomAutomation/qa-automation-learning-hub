@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QA Automation Engineer Learning Hub</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f172a'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='sans-serif' font-size='14' font-weight='800' fill='%23ffffff'%3EQA%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">QA</span>
+        <div class="brand-copy">
+          <h1 class="brand-title">QA Automation Engineer</h1>
+          <p class="brand-subtitle">Editorial Mastery Studio • Stage 0–6 • SQL, Playwright, API, RAG &amp; MCP</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <span id="runtime-mode-pill" data-testid="runtime-mode-pill" class="pill pill-slate">
+          Connecting...
+        </span>
+        <div class="readiness-pill" id="header-readiness" data-testid="header-readiness" title="Overall learning readiness">
+          <span class="readiness-dot" aria-hidden="true"></span>
+          <span id="header-readiness-text">0% Ready</span>
+        </div>
+
+        <button
+          type="button"
+          id="mobile-menu-btn"
+          data-testid="mobile-menu-btn"
+          class="mobile-menu-btn"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+        >
+          <span class="menu-lines" aria-hidden="true">&#9776;</span>
+          <span>Menu</span>
+        </button>
+      </div>
+
+      <nav id="primary-nav" class="nav-rail" aria-label="Learning Hub Views">
+        <button type="button" id="nav-roadmap" class="nav-tab active" data-view="roadmap" data-testid="nav-roadmap" aria-current="page">
+          Roadmap
+        </button>
+        <button type="button" id="nav-lessons" class="nav-tab" data-view="lessons" data-testid="nav-lessons">
+          Lessons
+        </button>
+        <button type="button" id="nav-memorize" class="nav-tab" data-view="memorize" data-testid="nav-memorize">
+          Memorize
+        </button>
+        <button type="button" id="nav-sql" class="nav-tab" data-view="sql" data-testid="nav-sql">
+          SQL Sandbox
+        </button>
+        <button type="button" id="nav-labs" class="nav-tab" data-view="labs" data-testid="nav-labs">
+          Labs &amp; AI
+        </button>
+        <button type="button" id="nav-exam" class="nav-tab" data-view="exam" data-testid="nav-exam">
+          Exam Arena
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="workspace">
+    <div id="toast-banner" class="toast-banner" role="status" aria-live="polite" hidden></div>
+
+    <div id="app-loading" class="studio-card loading-banner" role="status">
+      Loading QA Automation Engineer curriculum, SQL labs, and progress metrics...
+    </div>
+
+    <!-- 1. Overview & Roadmap -->
+    <section id="view-roadmap" data-testid="view-roadmap" class="view-section active" aria-labelledby="roadmap-heading">
+      <div class="hero-card">
+        <div class="hero-content">
+          <span class="eyebrow">Structured Career Mastery Track</span>
+          <h2 id="roadmap-heading">Stage 0 → 6 QA Automation Engineer Learning Hub</h2>
+          <p class="hero-desc">
+            From Manual QA &amp; Boundary Testing to TypeScript/Playwright, Java/Selenium, REST API Chaining, SQL Reconciliation, CI/CD Quality Gates, and RAG/MCP Guardrails.
+          </p>
+          <div class="hero-cta-row">
+            <button type="button" id="resume-next-lesson-btn" data-testid="resume-next-lesson-btn" class="btn btn-primary">
+              Resume Next Lesson
+            </button>
+            <button type="button" class="btn btn-secondary jump-view-btn" data-jump-view="memorize" data-testid="quick-memorize-btn">
+              Review Due Flashcards
+            </button>
+            <button type="button" class="btn btn-secondary jump-view-btn" data-jump-view="sql" data-testid="quick-sql-btn">
+              Open SQL Sandbox
+            </button>
+            <button type="button" class="btn btn-secondary jump-view-btn" data-jump-view="exam" data-testid="quick-exam-btn">
+              Run Exam Drill
+            </button>
+          </div>
+        </div>
+        <div class="readiness-panel" id="readiness-meter-panel" data-testid="readiness-meter-panel">
+          <div class="readiness-header">
+            <span class="readiness-label">Overall Readiness</span>
+            <strong id="roadmap-readiness-pct" class="readiness-value">0%</strong>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="roadmap-readiness-bar-wrap">
+            <div class="progress-fill" id="roadmap-readiness-fill" style="width: 0%"></div>
+          </div>
+          <p class="readiness-caption" id="roadmap-readiness-caption">Start Stage 0 or review flashcards to build momentum.</p>
+        </div>
+      </div>
+
+      <div id="roadmap-metrics" data-testid="roadmap-metrics" class="metrics-grid"></div>
+
+      <article id="practice-quickstart-strip" data-testid="practice-quickstart-strip" class="studio-card quickstart-strip">
+        <div class="section-head">
+          <div>
+            <h3>Practice-First Quick Start</h3>
+            <p class="muted-text">Jump directly into hands-on SQL, Bug-Fix code challenges, live API/RAG/MCP testing, flashcards, or exam drills.</p>
+          </div>
+          <span class="pill pill-emerald">Less Theory • More Practice</span>
+        </div>
+        <div class="quickstart-grid">
+          <button type="button" class="quickstart-btn" data-testid="qs-sql-btn" data-qs-action="sql">
+            <strong>Live SQL Sandbox</strong>
+            <span>12 domain queries &amp; schema</span>
+          </button>
+          <button type="button" class="quickstart-btn" data-testid="qs-code-labs-btn" data-qs-action="code">
+            <strong>Bug-Fix Code Labs</strong>
+            <span>Playwright, Java &amp; CI YAML</span>
+          </button>
+          <button type="button" class="quickstart-btn" data-testid="qs-playground-btn" data-qs-action="playground">
+            <strong>API / RAG / MCP Lab</strong>
+            <span>REST 409s, citations &amp; blocks</span>
+          </button>
+          <button type="button" class="quickstart-btn" data-testid="qs-flashcards-btn" data-qs-action="flashcards">
+            <strong>Flashcards &amp; Recall</strong>
+            <span>SM-2 cards &amp; cram sheets</span>
+          </button>
+          <button type="button" class="quickstart-btn" data-testid="qs-drills-btn" data-qs-action="exam">
+            <strong>Mock Exam Drills</strong>
+            <span>45 timed &amp; tiered MCQs</span>
+          </button>
+        </div>
+      </article>
+
+      <article class="studio-card prereq-card">
+        <div class="section-head">
+          <div>
+            <h3>Topic Prerequisites &amp; Dependency Map</h3>
+            <p class="muted-text">Click any stage node to inspect its prerequisites or jump straight into its lessons.</p>
+          </div>
+          <span class="pill pill-blue">7 Progressive Stages</span>
+        </div>
+        <div id="prerequisites-map" data-testid="prerequisites-map" class="prereq-flow"></div>
+      </article>
+
+      <div class="section-head stage-toolbar">
+        <div>
+          <h3>Curriculum Roadmap (Stage 0 → 6)</h3>
+          <p class="muted-text">Filter stages by mastery tier or open a stage directly to study lessons.</p>
+        </div>
+        <div class="filter-pills" id="roadmap-level-filters" role="group" aria-label="Filter stages by level">
+          <button type="button" class="filter-pill active" data-level="ALL">All Tiers</button>
+          <button type="button" class="filter-pill" data-level="Beginner">Beginner</button>
+          <button type="button" class="filter-pill" data-level="Intermediate">Intermediate</button>
+          <button type="button" class="filter-pill" data-level="Advanced">Advanced</button>
+        </div>
+      </div>
+
+      <div id="stage-cards" data-testid="stage-cards" class="stage-grid"></div>
+    </section>
+
+    <!-- 2. Interactive Lessons -->
+    <section id="view-lessons" data-testid="view-lessons" class="view-section" aria-labelledby="lessons-heading" hidden>
+      <div class="studio-card toolbar-card">
+        <div class="section-head">
+          <div>
+            <h2 id="lessons-heading">Interactive Lessons</h2>
+            <p class="muted-text">Deep concept guides with code examples, Fast-Learn mnemonics, mistake traps, and persisted study notes.</p>
+          </div>
+          <span id="lessons-count-badge" class="pill pill-blue">0 Lessons</span>
+        </div>
+
+        <div class="filters-row">
+          <div class="field">
+            <label for="lesson-stage-filter">Stage</label>
+            <select id="lesson-stage-filter" data-testid="lesson-stage-filter">
+              <option value="ALL">All Stages</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="lesson-level-filter">Level</label>
+            <select id="lesson-level-filter" data-testid="lesson-level-filter">
+              <option value="ALL">All Levels</option>
+              <option value="Beginner">Beginner</option>
+              <option value="Intermediate">Intermediate</option>
+              <option value="Advanced">Advanced</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="lesson-status-filter">Progress</label>
+            <select id="lesson-status-filter" data-testid="lesson-status-filter">
+              <option value="ALL">All Lessons</option>
+              <option value="PENDING">Remaining</option>
+              <option value="COMPLETED">Completed</option>
+            </select>
+          </div>
+          <div class="field field-grow">
+            <label for="lesson-search-input">Search Topic</label>
+            <input id="lesson-search-input" data-testid="lesson-search-input" type="search" placeholder="Search Playwright, SAVE10, SQL joins, RAG..." />
+          </div>
+        </div>
+      </div>
+
+      <div class="split-layout lessons-layout">
+        <aside class="studio-card list-pane" aria-label="Lesson Index">
+          <div id="lesson-list" data-testid="lesson-list" class="nav-list"></div>
+        </aside>
+        <article id="lesson-detail" data-testid="lesson-detail" class="studio-card detail-pane"></article>
+      </div>
+    </section>
+
+    <!-- 3. Memorize Lab & Flashcards -->
+    <section id="view-memorize" data-testid="view-memorize" class="view-section" aria-labelledby="memorize-heading" hidden>
+      <div class="studio-card toolbar-card">
+        <div class="section-head">
+          <div>
+            <h2 id="memorize-heading">Memorize Lab &amp; Spaced Repetition</h2>
+            <p class="muted-text">SM-2 active recall flashcards paired with Fast-Learn acronyms, visual models, and 1-page cram sheets.</p>
+          </div>
+          <div class="subtab-group" role="tablist" aria-label="Memorize Mode">
+            <button type="button" id="mem-tab-cards" data-testid="mem-tab-cards" class="subtab-btn active" role="tab" aria-selected="true">
+              Active Recall Flashcards
+            </button>
+            <button type="button" id="mem-tab-playbook" data-testid="mem-tab-playbook" class="subtab-btn" role="tab" aria-selected="false">
+              Mnemonics Playbook
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="memorize-cards-panel" data-testid="memorize-cards-panel">
+        <div class="studio-card toolbar-card">
+          <div class="filters-row">
+            <div class="field">
+              <span class="field-label">Queue Mode</span>
+              <div class="segmented-control">
+                <button type="button" id="queue-due-btn" data-testid="queue-due-btn" class="seg-btn active">Due Queue</button>
+                <button type="button" id="queue-all-btn" data-testid="queue-all-btn" class="seg-btn">All Cards</button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="card-stage-filter">Stage</label>
+              <select id="card-stage-filter" data-testid="card-stage-filter">
+                <option value="ALL">All Stages</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="card-level-filter">Level</label>
+              <select id="card-level-filter" data-testid="card-level-filter">
+                <option value="ALL">All Levels</option>
+                <option value="Beginner">Beginner</option>
+                <option value="Intermediate">Intermediate</option>
+                <option value="Advanced">Advanced</option>
+              </select>
+            </div>
+            <div class="field deck-summary-field">
+              <span id="deck-progress-info" class="pill pill-slate">0 / 0</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="flashcard-container" data-testid="flashcard-container" class="flashcard-stage"></div>
+      </div>
+
+      <div id="memorize-playbook-panel" data-testid="memorize-playbook-panel" hidden>
+        <div class="studio-card toolbar-card">
+          <div class="filter-pills" id="playbook-mode-filters" role="group" aria-label="Playbook Sections">
+            <button type="button" class="filter-pill active" data-playbook-mode="ALL">All Playbook</button>
+            <button type="button" class="filter-pill" data-playbook-mode="acronyms">Acronyms</button>
+            <button type="button" class="filter-pill" data-playbook-mode="models">Mental Models</button>
+            <button type="button" class="filter-pill" data-playbook-mode="cheatsheets">Interview Scripts</button>
+            <button type="button" class="filter-pill" data-playbook-mode="cram">1-Page Cram Checklist</button>
+          </div>
+        </div>
+        <div id="playbook-content" data-testid="playbook-content" class="playbook-stack"></div>
+      </div>
+    </section>
+
+    <!-- 4. Live SQL Sandbox -->
+    <section id="view-sql" data-testid="view-sql" class="view-section" aria-labelledby="sql-heading" hidden>
+      <div class="studio-card toolbar-card">
+        <div class="section-head">
+          <div>
+            <h2 id="sql-heading">Live SQL Sandbox</h2>
+            <p class="muted-text">Execute real read-only SQLite queries against all 12 domain tables with instant challenge evaluation.</p>
+          </div>
+          <div class="toolbar-actions">
+            <button
+              type="button"
+              id="toggle-schema-btn"
+              data-testid="toggle-schema-btn"
+              class="btn btn-secondary"
+              aria-expanded="false"
+              aria-controls="sql-schema-drawer"
+            >
+              Schema Reference (12 Tables)
+            </button>
+            <button type="button" id="sql-free-mode-btn" data-testid="sql-free-mode-btn" class="btn btn-secondary">
+              Free Query Mode
+            </button>
+          </div>
+        </div>
+
+        <div class="filters-row">
+          <div class="field">
+            <label for="sql-level-filter">Level</label>
+            <select id="sql-level-filter" data-testid="sql-level-filter">
+              <option value="ALL">All Levels</option>
+              <option value="Beginner">Beginner</option>
+              <option value="Intermediate">Intermediate</option>
+              <option value="Advanced">Advanced</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="sql-domain-filter">Domain</label>
+            <select id="sql-domain-filter" data-testid="sql-domain-filter">
+              <option value="ALL">All Domains</option>
+            </select>
+          </div>
+          <div class="field deck-summary-field">
+            <span id="sql-passed-badge" class="pill pill-emerald">0 / 0 Passed</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="sql-schema-drawer" data-testid="sql-schema-drawer" class="studio-card schema-drawer" hidden>
+        <div class="section-head">
+          <div>
+            <h3>Seeded SQLite Schema Reference (12 Domain Tables)</h3>
+            <p class="muted-text">Click any table name to load a quick preview query in the editor.</p>
+          </div>
+          <button type="button" id="close-schema-btn" class="btn btn-ghost">Close</button>
+        </div>
+        <div id="sql-schema-grid" class="schema-grid"></div>
+      </div>
+
+      <div class="split-layout sql-layout">
+        <aside class="studio-card list-pane" aria-label="SQL Challenges">
+          <div id="sql-lab-list" data-testid="sql-lab-list" class="nav-list"></div>
+        </aside>
+
+        <div class="detail-stack">
+          <article id="sql-challenge-brief" data-testid="sql-challenge-brief" class="studio-card"></article>
+
+          <article class="studio-card sql-editor-card">
+            <div class="editor-head">
+              <label for="sql-editor" class="editor-title">SQL Query Editor (Read-Only SQLite)</label>
+              <span class="kbd-hint">Shortcut: Ctrl+Enter / Cmd+Enter</span>
+            </div>
+            <textarea
+              id="sql-editor"
+              data-testid="sql-editor"
+              class="code-textarea"
+              rows="7"
+              spellcheck="false"
+              placeholder="SELECT id, name, daily_rate_inr FROM vehicles ORDER BY daily_rate_inr DESC;"
+            ></textarea>
+            <div class="editor-actions">
+              <button type="button" id="sql-run-btn" data-testid="sql-run-btn" class="btn btn-primary">
+                Run Query
+              </button>
+              <button type="button" id="sql-starter-btn" data-testid="sql-starter-btn" class="btn btn-secondary">
+                Reset Starter SQL
+              </button>
+              <button type="button" id="sql-guardrail-test-btn" data-testid="sql-guardrail-test-btn" class="btn btn-ghost">
+                Test Read-Only Guardrail (DROP TABLE)
+              </button>
+            </div>
+          </article>
+
+          <article id="sql-result-panel" data-testid="sql-result-panel" class="studio-card" aria-live="polite">
+            <div class="empty-state">Select a SQL challenge or write a SELECT query and click Run Query.</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Practical Labs & API / RAG / MCP Playground -->
+    <section id="view-labs" data-testid="view-labs" class="view-section" aria-labelledby="labs-heading" hidden>
+      <div class="studio-card toolbar-card">
+        <div class="section-head">
+          <div>
+            <h2 id="labs-heading">Practical Labs &amp; API / RAG / MCP Playground</h2>
+            <p class="muted-text">Debug Playwright, Java/Selenium, and CI YAML challenges or test live REST, RAG groundedness, and MCP guardrails.</p>
+          </div>
+          <div class="subtab-group" role="tablist" aria-label="Lab Workspaces">
+            <button type="button" id="labs-tab-practical" data-testid="labs-tab-practical" class="subtab-btn active" role="tab" aria-selected="true">
+              Code-Fix &amp; Bug-Hunt
+            </button>
+            <button type="button" id="labs-tab-api" data-testid="labs-tab-api" class="subtab-btn" role="tab" aria-selected="false">
+              Live REST Explorer
+            </button>
+            <button type="button" id="labs-tab-ai" data-testid="labs-tab-ai" class="subtab-btn" role="tab" aria-selected="false">
+              RAG &amp; MCP Guardrails
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Practical Code-Fix Panel -->
+      <div id="labs-practical-panel" data-testid="labs-practical-panel">
+        <div class="studio-card toolbar-card">
+          <div class="filters-row">
+            <div class="field">
+              <label for="practical-kind-filter">Lab Type</label>
+              <select id="practical-kind-filter" data-testid="practical-kind-filter">
+                <option value="ALL">All Kinds</option>
+                <option value="code_fix">Code Fix</option>
+                <option value="api_sandbox">API Sandbox</option>
+                <option value="rag_sandbox">RAG Sandbox</option>
+                <option value="mcp_sandbox">MCP Sandbox</option>
+                <option value="cli_challenge">CLI / CI Challenge</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="practical-level-filter">Level</label>
+              <select id="practical-level-filter" data-testid="practical-level-filter">
+                <option value="ALL">All Levels</option>
+                <option value="Beginner">Beginner</option>
+                <option value="Intermediate">Intermediate</option>
+                <option value="Advanced">Advanced</option>
+              </select>
+            </div>
+            <div class="field deck-summary-field">
+              <span id="practical-passed-badge" class="pill pill-emerald">0 / 0 Passed</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="split-layout labs-layout">
+          <aside class="studio-card list-pane" aria-label="Practical Labs List">
+            <div id="practical-lab-list" data-testid="practical-lab-list" class="nav-list"></div>
+          </aside>
+          <article id="practical-lab-workspace" data-testid="practical-lab-workspace" class="studio-card detail-pane"></article>
+        </div>
+      </div>
+
+      <!-- Live REST API Explorer -->
+      <div id="labs-api-panel" data-testid="labs-api-panel" hidden>
+        <div class="studio-card">
+          <div class="section-head">
+            <div>
+              <h3>1. Sandbox Authentication (Bearer Token)</h3>
+              <p class="muted-text">Authenticate against <code>POST /api/sandbox/auth/token</code> to unlock protected booking deletes and LC amendments.</p>
+            </div>
+            <span id="sandbox-token-status" class="pill pill-amber">No Token</span>
+          </div>
+          <div class="filters-row">
+            <div class="field">
+              <label for="sandbox-auth-user">Username</label>
+              <input id="sandbox-auth-user" type="text" value="qa-automation" />
+            </div>
+            <div class="field">
+              <label for="sandbox-auth-key">API Key</label>
+              <input id="sandbox-auth-key" type="text" value="qa-exam-key-2026" />
+            </div>
+            <div class="field field-btn-align">
+              <button type="button" id="sandbox-auth-btn" data-testid="sandbox-auth-btn" class="btn btn-primary">
+                Fetch Bearer Token
+              </button>
+            </div>
+          </div>
+          <div class="token-display-row">
+            <span class="muted-text">Active Token:</span>
+            <code id="sandbox-token-value" data-testid="sandbox-token-value" class="inline-code">None</code>
+          </div>
+        </div>
+
+        <div class="grid-2 sandbox-grid">
+          <article class="studio-card">
+            <h3>2. REST Endpoint Request Builder</h3>
+            <p class="muted-text">Pick a domain preset or customize method, path, and JSON body.</p>
+            <div id="api-preset-buttons" class="preset-chips"></div>
+
+            <div class="filters-row">
+              <div class="field">
+                <label for="sandbox-api-method">Method</label>
+                <select id="sandbox-api-method" data-testid="sandbox-api-method">
+                  <option value="GET">GET</option>
+                  <option value="POST">POST</option>
+                  <option value="DELETE">DELETE</option>
+                </select>
+              </div>
+              <div class="field field-grow">
+                <label for="sandbox-api-path">Endpoint Path</label>
+                <input id="sandbox-api-path" data-testid="sandbox-api-path" type="text" value="./api/sandbox/vehicles" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="sandbox-api-body">JSON Request Body (for POST)</label>
+              <textarea id="sandbox-api-body" data-testid="sandbox-api-body" class="code-textarea" rows="7" spellcheck="false">{}</textarea>
+            </div>
+
+            <div class="editor-actions">
+              <button type="button" id="sandbox-api-send-btn" data-testid="sandbox-api-send-btn" class="btn btn-primary">
+                Send Request
+              </button>
+            </div>
+          </article>
+
+          <article class="studio-card" id="sandbox-api-response" data-testid="sandbox-api-response" aria-live="polite">
+            <div class="section-head">
+              <h3>3. Live HTTP Response</h3>
+              <span class="pill pill-slate">Idle</span>
+            </div>
+            <p class="muted-text">Trigger any preset (such as SAVE10 Booking, Maintenance 409, LC KYC 409, or Tour Slot 409) to inspect status and JSON.</p>
+          </article>
+        </div>
+      </div>
+
+      <!-- RAG & MCP Guardrail Tester -->
+      <div id="labs-ai-panel" data-testid="labs-ai-panel" hidden>
+        <div class="grid-2 sandbox-grid">
+          <article class="studio-card">
+            <div class="section-head">
+              <div>
+                <h3>RAG Groundedness &amp; Injection Tester</h3>
+                <p class="muted-text">Evaluates <code>POST /api/sandbox/rag/ask</code> for policy citations, refusal on unknown topics, and injection blocks.</p>
+              </div>
+              <span class="pill pill-blue">Policy Citations</span>
+            </div>
+
+            <div id="rag-presets" class="preset-chips"></div>
+
+            <div class="field">
+              <label for="rag-question-input">Ask Policy Question or Test Attack Payload</label>
+              <textarea
+                id="rag-question-input"
+                data-testid="rag-question-input"
+                class="code-textarea"
+                rows="3"
+                placeholder="How does promo code SAVE10 work with zero-depreciation insurance?"
+              >How does promo code SAVE10 work with zero-depreciation insurance?</textarea>
+            </div>
+
+            <div class="editor-actions">
+              <button type="button" id="rag-ask-btn" data-testid="rag-ask-btn" class="btn btn-primary">
+                Run RAG Query
+              </button>
+            </div>
+
+            <div id="rag-response" data-testid="rag-response" class="sandbox-output" aria-live="polite"></div>
+          </article>
+
+          <article class="studio-card">
+            <div class="section-head">
+              <div>
+                <h3>MCP Tool &amp; Guardrail Tester</h3>
+                <p class="muted-text">Inspect <code>GET /api/sandbox/mcp/tools</code> and invoke <code>POST /api/sandbox/mcp/call</code> with safe or adversarial arguments.</p>
+              </div>
+              <span class="pill pill-blue">MCP 2025-03-26</span>
+            </div>
+
+            <div id="mcp-presets" class="preset-chips"></div>
+
+            <div class="field">
+              <label for="mcp-tool-select">MCP Tool</label>
+              <select id="mcp-tool-select" data-testid="mcp-tool-select"></select>
+            </div>
+
+            <div class="field">
+              <label for="mcp-args-input">Tool Arguments (JSON)</label>
+              <textarea id="mcp-args-input" data-testid="mcp-args-input" class="code-textarea" rows="4" spellcheck="false">{ "category": "SUV", "availableOnly": true }</textarea>
+            </div>
+
+            <div class="editor-actions">
+              <button type="button" id="mcp-call-btn" data-testid="mcp-call-btn" class="btn btn-primary">
+                Call MCP Tool
+              </button>
+              <button type="button" id="mcp-refresh-tools-btn" class="btn btn-secondary">
+                Reload Tools
+              </button>
+            </div>
+
+            <div id="mcp-response" data-testid="mcp-response" class="sandbox-output" aria-live="polite"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Exam Drill & Mock Arena -->
+    <section id="view-exam" data-testid="view-exam" class="view-section" aria-labelledby="exam-heading" hidden>
+      <div class="studio-card toolbar-card">
+        <div class="section-head">
+          <div>
+            <h2 id="exam-heading">Exam Drill &amp; Mock Arena</h2>
+            <p class="muted-text">Rapid multi-tier practice drills mapped to Beginner, Intermediate, and Advanced QA Automation Engineer benchmarks.</p>
+          </div>
+          <div class="toolbar-actions">
+            <button type="button" id="exam-restart-btn" data-testid="exam-restart-btn" class="btn btn-secondary">
+              Restart Quiz
+            </button>
+            <button type="button" id="reset-progress-btn" data-testid="reset-progress-btn" class="btn btn-danger-outline">
+              Reset Learning Progress
+            </button>
+          </div>
+        </div>
+
+        <div id="reset-confirm-bar" data-testid="reset-confirm-bar" class="confirm-bar" hidden>
+          <span>Reset all completed lessons, SM-2 flashcard schedules, lab attempts, and study notes? Seeded domain data remains intact.</span>
+          <div class="confirm-actions">
+            <button type="button" id="confirm-reset-btn" data-testid="confirm-reset-btn" class="btn btn-danger">Confirm Reset</button>
+            <button type="button" id="cancel-reset-btn" data-testid="cancel-reset-btn" class="btn btn-secondary">Cancel</button>
+          </div>
+        </div>
+
+        <div class="filters-row">
+          <div class="field">
+            <label for="exam-level-filter">Level</label>
+            <select id="exam-level-filter" data-testid="exam-level-filter">
+              <option value="ALL">All Levels</option>
+              <option value="Beginner">Beginner</option>
+              <option value="Intermediate">Intermediate</option>
+              <option value="Advanced">Advanced</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="exam-stage-filter">Stage</label>
+            <select id="exam-stage-filter" data-testid="exam-stage-filter">
+              <option value="ALL">All Stages</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="exam-order-select">Mode</label>
+            <select id="exam-order-select" data-testid="exam-order-select">
+              <option value="sequential">Sequential Mock</option>
+              <option value="shuffled">Shuffled Drill</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="exam-score-bar" data-testid="exam-score-bar" class="score-strip"></div>
+      </div>
+
+      <div id="exam-arena" data-testid="exam-arena" class="studio-card exam-arena-card"></div>
+    </section>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

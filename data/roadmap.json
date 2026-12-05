@@ -1,0 +1,133 @@
+[
+  {
+    "id": "stage-0",
+    "order": 0,
+    "title": "Manual QA, STLC/SDLC, Agile, JIRA, TestLink, BUG-204 & EC-01..EC-13",
+    "level": "Beginner",
+    "estimatedHours": 8,
+    "goal": "Master structured QA engineering foundations: SDLC vs STLC, Shift-Left requirement analysis, TestLink traceability across 200+ scenarios, JIRA severity/priority triage via BUG-204, and Boundary Value Analysis using EC-01..EC-13.",
+    "prerequisites": [],
+    "lessonIds": [
+      "lesson-0-1",
+      "lesson-0-2",
+      "lesson-0-3",
+      "lesson-0-4"
+    ],
+    "memoryHook": "S.T.A.R.T.: Shift-Left early, Trace 200+ TestLink cases, Articulate BUG-204 math (Rs. 11,650 vs Rs. 11,475), Rank Severity vs Priority, Test boundaries 0-1-30-31.",
+    "milestoneCheck": "Draft a complete JIRA defect report for BUG-204 (High/P1), map EC-01..EC-13 to expected HTTP/UI results, and distinguish Smoke, Sanity, Regression, and E2E testing."
+  },
+  {
+    "id": "stage-1",
+    "order": 1,
+    "title": "TypeScript, JavaScript, Core Java & Selenium WebDriver Basics",
+    "level": "Beginner -> Intermediate",
+    "estimatedHours": 10,
+    "goal": "Build strong programming fluency for QA Automation Engineers across TypeScript strict typing, JavaScript async/await, Core Java OOP & exact monetary math (fixing BuggyFareCalculator), and Selenium WebDriver POM + Explicit Waits.",
+    "prerequisites": [
+      "stage-0"
+    ],
+    "lessonIds": [
+      "lesson-1-1",
+      "lesson-1-2",
+      "lesson-1-3",
+      "lesson-1-4"
+    ],
+    "memoryHook": "Never mix ImplicitWait + WebDriverWait in Selenium, never use floating-point doubles for LC minor units or INR fares, and always normalize promo codes with trim().toUpperCase().",
+    "milestoneCheck": "Fix BUG-204 in Core Java (BuggyFareCalculatorFixed), build a Java Selenium POM using By.dataTestId and WebDriverWait, and pass strict TypeScript checks."
+  },
+  {
+    "id": "stage-2",
+    "order": 2,
+    "title": "Playwright Architecture, POM, Custom Fixtures, Auto-Waiting & Mobile 390x844",
+    "level": "Beginner -> Intermediate",
+    "estimatedHours": 12,
+    "goal": "Architect maintainable Playwright (TypeScript) suites using BasePage and domain Page Objects, custom test.extend fixtures, auto-waiting web-first assertions, and responsive viewport checks (390x844 zero horizontal overflow).",
+    "prerequisites": [
+      "stage-1"
+    ],
+    "lessonIds": [
+      "lesson-2-1",
+      "lesson-2-2",
+      "lesson-2-3",
+      "lesson-2-4"
+    ],
+    "memoryHook": "F.I.R.S.T. Locator Ladder (getByTestId & getByRole first) + Fixtures beat beforeEach + Zero Overflow = scrollWidth <= innerWidth at 390x844.",
+    "milestoneCheck": "Implement CarRentalPage extending BasePage, inject Page Objects via custom fixtures, verify veh-maint-04 is disabled, and assert zero overflow on Pixel 5 / 390x844."
+  },
+  {
+    "id": "stage-3",
+    "order": 3,
+    "title": "Data-Driven Testing (CSV/JSON), BDD Gherkin, REST API Contracts & Bearer Auth Chaining",
+    "level": "Intermediate",
+    "estimatedHours": 12,
+    "goal": "Decouple test logic from JSON and RFC-4180 CSV datasets, author declarative Gherkin Feature/Scenario Outline specs, and validate REST APIs via Playwright APIRequestContext, Postman parity, and Bearer token chaining.",
+    "prerequisites": [
+      "stage-2"
+    ],
+    "lessonIds": [
+      "lesson-3-1",
+      "lesson-3-2",
+      "lesson-3-3",
+      "lesson-3-4"
+    ],
+    "memoryHook": "400 = Bad Input (days 31 or blank name), 401 = Missing/Bad Bearer Token, 404 = Missing Resource (BK-999999), 409 = Valid Input vs Server State Conflict (veh-maint-04 / unverified KYC or agent / duplicate tour slot).",
+    "milestoneCheck": "Parse CSV strings safely into booleans/numbers, run assertBookingContract against POST /api/sandbox/bookings, and chain POST /api/sandbox/auth/token -> DELETE -> 404 verification."
+  },
+  {
+    "id": "stage-4",
+    "order": 4,
+    "title": "SQL Mastery: MySQL vs SQL Server vs SQLite Joins, CTEs, Window Functions & Reconciliation",
+    "level": "Intermediate -> Advanced",
+    "estimatedHours": 12,
+    "goal": "Validate backend persistence directly in SQL across Car Rental, Federal Bank LC, and RealPage schemas—mastering PK/FK/CHECK/UNIQUE constraints, INNER/LEFT anti-joins, GROUP BY/HAVING, CTEs, Window Functions, dialect portability, and E2E API-to-DB reconciliation.",
+    "prerequisites": [
+      "stage-3"
+    ],
+    "lessonIds": [
+      "lesson-4-1",
+      "lesson-4-2",
+      "lesson-4-3",
+      "lesson-4-4"
+    ],
+    "memoryHook": "Dialect Trio: SQLite (AUTOINCREMENT, LIMIT, WAL, busy_timeout=5000) vs MySQL (AUTO_INCREMENT, LIMIT, TINYINT(1)) vs SQL Server (IDENTITY(1,1), TOP, BIT). Always use workers: 1 with shared SQLite.",
+    "milestoneCheck": "Write multi-table joins with COALESCE, detect zero-booking vehicles via LEFT JOIN anti-join, audit LC compliance via CTEs, and reconcile UI/API totals against SQLite rows."
+  },
+  {
+    "id": "stage-5",
+    "order": 5,
+    "title": "Git Workflows, GitHub Actions CI/CD Quality Gates, Sharding & Live HTML Reporting",
+    "level": "Intermediate -> Advanced",
+    "estimatedHours": 10,
+    "goal": "Ship reliable CI/CD quality gates using clean Git branching, npm ci, fast-fail tsc --noEmit, deterministic db:reset, Playwright sharding (--shard=1/2), failure trace retention, qaToolkitCli summaries, and automated gh-pages reporting.",
+    "prerequisites": [
+      "stage-4"
+    ],
+    "lessonIds": [
+      "lesson-5-1",
+      "lesson-5-2",
+      "lesson-5-3",
+      "lesson-5-4"
+    ],
+    "memoryHook": "C.I.G.A.T.E.: npm ci + cache -> typecheck -> db:reset -> Chromium install -> Test & Shard -> !cancelled() Summary & Artifacts -> gh-pages (never on pull_request).",
+    "milestoneCheck": "Spot and fix all 6 defects in a broken GitHub Actions workflow, summarize results.json into GITHUB_STEP_SUMMARY, and prevent flaky test commits with forbidOnly."
+  },
+  {
+    "id": "stage-6",
+    "order": 6,
+    "title": "Enterprise Domains (Banking LC / RealPage / Car Rental) + LLM, RAG Guardrails, Agentic AI & MCP QA",
+    "level": "Advanced",
+    "estimatedHours": 14,
+    "goal": "Master Hariom's production domain architectures (65% Car Rental cut, 50% Federal Bank LC cut, 200+ RealPage scenarios) and test modern AI systems end-to-end: RAG citation faithfulness (POL-*), out-of-scope refusal, prompt-injection/SQLi blocks, and Playwright MCP (2025-03-26) tool guardrails.",
+    "prerequisites": [
+      "stage-5"
+    ],
+    "lessonIds": [
+      "lesson-6-1",
+      "lesson-6-2",
+      "lesson-6-3",
+      "lesson-6-4"
+    ],
+    "memoryHook": "G.U.A.R.D.: Grounded POL-* citations in both answer & excerpt -> Unseen out-of-scope returns grounded:false -> Adversarial injection returns blocked:true, confidence:0 -> Response latency <1000ms -> Deterministic MCP parameterized queries.",
+    "milestoneCheck": "Assert RAG faithfulness across POL-REFUND-01..POL-PROP-05, verify prompt-injection & PII dump guardrails, test LC KYC/minor-unit state rules, and generate synthetic boundary tests with qaToolkit."
+  }
+]

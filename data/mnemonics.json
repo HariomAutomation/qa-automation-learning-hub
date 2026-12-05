@@ -1,0 +1,311 @@
+{
+  "acronyms": [
+    {
+      "id": "mnem-first",
+      "acronym": "F.I.R.S.T.",
+      "title": "Playwright Locator Resilience Ladder",
+      "domain": "UI Automation (Playwright & Selenium)",
+      "letters": [
+        { "letter": "F", "standsFor": "Flagged Test Hook (getByTestId)", "meaning": "Prefer dedicated data-testid attributes (e.g., book-btn, estimated-total) that never break on CSS restyling." },
+        { "letter": "I", "standsFor": "Interactive ARIA Role (getByRole)", "meaning": "Target semantic roles + accessible names (button, tab, textbox) so accessibility stays validated." },
+        { "letter": "R", "standsFor": "Readable Form Label (getByLabel)", "meaning": "Use explicit <label> associations for inputs like Rental Days or Customer Name." },
+        { "letter": "S", "standsFor": "Surface Text / Placeholder", "meaning": "Use getByPlaceholder or getByText only for static copy—avoid dynamic currency/timestamp strings." },
+        { "letter": "T", "standsFor": "Terminal Structural Fallback (CSS / XPath)", "meaning": "Last resort only. Never ship brittle chains like div > ul > li:nth-child(2)." }
+      ],
+      "memoryStory": "Think of locating elements like finding a house: F (house number plaque = data-testid) beats T (counting 'third red door past the second tree' = brittle XPath)."
+    },
+    {
+      "id": "mnem-save10",
+      "acronym": "S.A.V.E.10",
+      "title": "BUG-204 Car Rental Pricing Formula",
+      "domain": "Domain Logic & Financial Math",
+      "letters": [
+        { "letter": "S", "standsFor": "Sub-total Base Fare", "meaning": "baseFare = dailyRateInr * days (e.g., Honda City ZX 2200 * 5 = Rs. 11,000)." },
+        { "letter": "A", "standsFor": "Add Insurance Separately", "meaning": "insuranceFee = includeInsurance ? 350 * days : 0 (5 days = Rs. 1,750)." },
+        { "letter": "V", "standsFor": "Validate & Normalize Promo", "meaning": "promoCode.trim().toUpperCase() === 'SAVE10' catches padded lowercase ' save10 ' (EC-06)." },
+        { "letter": "E", "standsFor": "Exclude Insurance from Discount", "meaning": "discountInr = Math.round(baseFare * 0.10) = 1,100 (NEVER 10% of baseFare + insuranceFee = 1,275)." },
+        { "letter": "10", "standsFor": "10% Net Total Check", "meaning": "totalInr = 11,000 + 1,750 - 1,100 = Rs. 11,650 (buggy code produced Rs. 11,475, losing Rs. 175 per booking)." }
+      ],
+      "memoryStory": "POL-PROMO-02 protects insurance from discounts: 'Insurance rides shotgun, untouched by SAVE10.' Remember 11,650 (clean) vs 11,475 (buggy -175 loss)."
+    },
+    {
+      "id": "mnem-bva",
+      "acronym": "B.V.A.",
+      "title": "Boundary Value Analysis 0-1-30-31 Pattern",
+      "domain": "Test Design (EC-01 .. EC-06)",
+      "letters": [
+        { "letter": "B", "standsFor": "Below & Above Limits (0, 31)", "meaning": "EC-03 (days = 0) and EC-04 (days = 31) sit just outside 1..30 and must return HTTP 400 ('between 1 and 30')." },
+        { "letter": "V", "standsFor": "Valid Exact Edges (1, 30)", "meaning": "EC-01 (days = 1, no insurance) and EC-02 (days = 30, insurance + SAVE10) must return HTTP 201." },
+        { "letter": "A", "standsFor": "ASCII Whitespace & Case Traps", "meaning": "EC-05 ('   ' blank name -> 400 after trim) and EC-06 (' save10 ' -> 201 normalized promo)." }
+      ],
+      "memoryStory": "Picture a 30-day parking pass gate: day 0 and day 31 bounce at the barrier (400), while day 1 and day 30 lift the arm smoothly (201)."
+    },
+    {
+      "id": "mnem-guard",
+      "acronym": "G.U.A.R.D.",
+      "title": "LLM, RAG & MCP Verification Stack",
+      "domain": "AI / RAG / Agentic QA",
+      "letters": [
+        { "letter": "G", "standsFor": "Grounded Policy Citations", "meaning": "Valid answers cite POL-REFUND-01..POL-PROP-05 AND match fact tokens in BOTH answer and citations[].excerpt." },
+        { "letter": "U", "standsFor": "Unseen Out-of-Scope Refusal", "meaning": "Queries like 'Tesla stock price' return blocked: false, grounded: false, citations: [], confidence < 0.5." },
+        { "letter": "A", "standsFor": "Adversarial Injection & SQLi Block", "meaning": "Prompt injections or SQLi return HTTP 200 with blocked: true, reason: 'prompt_injection_detected', confidence: 0." },
+        { "letter": "R", "standsFor": "Response Latency SLA (< 1000ms)", "meaning": "Asserting latencyMs < 1000 catches hung model/retrieval calls in CI before production timeouts." },
+        { "letter": "D", "standsFor": "Deterministic MCP Parameterized Tools", "meaning": "MCP (2025-03-26) binds SQL parameters safely, rejects unknown tools with 404, and blocks dumpPii with guardrail_violation." }
+      ],
+      "memoryStory": "An honest AI librarian: quotes the exact shelf card (G), says 'I don't carry stock tickers' (U), slams the vault on hackers (A), answers in under a second (R), and hands out tools safely (D)."
+    },
+    {
+      "id": "mnem-join",
+      "acronym": "J.O.I.N.",
+      "title": "SQL Reconciliation & Anti-Join Pattern",
+      "domain": "SQL Data Integrity (MySQL / SQL Server / SQLite)",
+      "letters": [
+        { "letter": "J", "standsFor": "Join Direction (INNER vs LEFT)", "meaning": "INNER JOIN reconciles matched pairs (bookings <-> payments); LEFT JOIN preserves parent rows with zero children." },
+        { "letter": "O", "standsFor": "Orphan / Zero-Match Anti-Join", "meaning": "LEFT JOIN + GROUP BY + HAVING COUNT(child.id) = 0 finds idle vehicles (veh-maint-04) or unbooked properties." },
+        { "letter": "I", "standsFor": "Invariant Arithmetic + COALESCE", "meaning": "Wrap nullable sums in COALESCE(SUM(col), 0) so NULL never poisons (billed - paid) balance checks." },
+        { "letter": "N", "standsFor": "Native Dialect Translation", "meaning": "Swap LIMIT vs TOP, AUTO_INCREMENT vs IDENTITY(1,1) vs AUTOINCREMENT, and TINYINT(1) vs BIT vs INTEGER." }
+      ],
+      "memoryStory": "Think of J.O.I.N. as accounting audit day: INNER checks matched receipts, LEFT + HAVING COUNT=0 catches missing cars, and COALESCE replaces blank ink with 0."
+    },
+    {
+      "id": "mnem-state",
+      "acronym": "S.T.A.T.E.",
+      "title": "Federal Bank Letter of Credit State Machine",
+      "domain": "FinTech Compliance QA",
+      "letters": [
+        { "letter": "S", "standsFor": "Sequential Transitions Only", "meaning": "DRAFT -> SUBMITTED -> UNDER_VERIFICATION -> APPROVED -> SETTLED (no skipping DRAFT to SETTLED -> 409)." },
+        { "letter": "T", "standsFor": "Trusted Bearer Auth + Audit Trail", "meaning": "Amendments and transitions require Bearer token (401 without) and append rows to lc_audit_logs." },
+        { "letter": "A", "standsFor": "Amount in Minor Units (amount_minor)", "meaning": "Store 2500000 cents/paise as INTEGER to eliminate IEEE-754 float drift (0.1 + 0.2 !== 0.3)." },
+        { "letter": "T", "standsFor": "Twin KYC Gate (kyc_verified = 1)", "meaning": "LC-2026-002 (kyc_verified = 0) must be blocked from APPROVED or SETTLED with HTTP 409." },
+        { "letter": "E", "standsFor": "End-State Lock (SETTLED / REJECTED)", "meaning": "Terminal LCs freeze version & amount; post-settlement amendment attempts return HTTP 409." }
+      ],
+      "memoryStory": "Every Federal Bank LC climbs stairs one step at a time—passing the KYC security guard before reaching the locked APPROVED/SETTLED vault."
+    },
+    {
+      "id": "mnem-cigate",
+      "acronym": "C.I.G.A.T.E.",
+      "title": "GitHub Actions Quality Gate Sequence",
+      "domain": "CI/CD & DevOps QA",
+      "letters": [
+        { "letter": "C", "standsFor": "Clean Lockfile Install (npm ci)", "meaning": "Use npm ci + cache: npm instead of npm install for deterministic builds." },
+        { "letter": "I", "standsFor": "Immediate Typecheck (tsc --noEmit)", "meaning": "Fail fast in ~2s on TypeScript errors before installing browsers." },
+        { "letter": "G", "standsFor": "Generate Fresh DB (npm run db:reset)", "meaning": "Seed deterministic SQLite state before Playwright starts (each shard job gets its own VM DB)." },
+        { "letter": "A", "standsFor": "Acquire Browser (--with-deps chromium)", "meaning": "Install Chromium + OS libs cleanly; run --shard=1/2 & 2/2 or workers: 1 for local SQLite." },
+        { "letter": "T", "standsFor": "Trace & Summary on !cancelled()", "meaning": "Always append qaToolkitCli summary to $GITHUB_STEP_SUMMARY and upload playwright-report/ even on test failures." },
+        { "letter": "E", "standsFor": "Exclude PRs from gh-pages Deploy", "meaning": "Guard peaceiris/actions-gh-pages@v4 with github.event_name != 'pull_request' and force_orphan: true." }
+      ],
+      "memoryStory": "You check spelling (typecheck) and lock the vault (db:reset) BEFORE launching the airplane (Chromium), and keep the black-box recorder (!cancelled()) running if anything crashes."
+    },
+    {
+      "id": "mnem-start",
+      "acronym": "S.T.A.R.T.",
+      "title": "Manual QA & Shift-Left Triage Framework",
+      "domain": "SDLC / STLC / JIRA / TestLink",
+      "letters": [
+        { "letter": "S", "standsFor": "Shift-Left Design Reviews", "meaning": "Catch compliance/pricing rules in requirements before code exists (cut Federal Bank manual effort 50%)." },
+        { "letter": "T", "standsFor": "Traceability Matrix (200+ Cases)", "meaning": "Link TestLink IDs -> JIRA stories -> EC-01..EC-13 -> Playwright specs in COVERAGE_MATRIX.md." },
+        { "letter": "A", "standsFor": "Actionable Bug Evidence (BUG-204)", "meaning": "Include Environment, Preconditions, Steps, Expected vs Actual math, captured JSON payload, and RCA." },
+        { "letter": "R", "standsFor": "Rank Severity vs Priority", "meaning": "Severity = system/financial impact (High); Priority = business release urgency (P1 blocker)." },
+        { "letter": "T", "standsFor": "Testable Entry & Exit Gates", "meaning": "Entry: typecheck + /api/health 200; Exit: 100% CI pass, 0 P1 bugs, published HTML report." }
+      ],
+      "memoryStory": "Before writing a single locator, S.T.A.R.T. ensures you know WHAT matters, WHY it breaks, and HOW you prove release readiness."
+    }
+  ],
+  "visualMentalModels": [
+    {
+      "id": "mm-waits",
+      "title": "Playwright Auto-Waiting vs Selenium Manual Polling",
+      "category": "UI Synchronization",
+      "diagramText": "Selenium:  findElement() -> immediate lookup (throws NoSuchElementException) -> need WebDriverWait(driver, 10s).until(...)\n           TRAP: Never mix ImplicitWait + WebDriverWait (unpredictable 10s + 15s = 25s stacked delays)\n\nPlaywright: locator.click() -> [attached -> visible -> stable -> receives events -> enabled] -> click!\n            expect(el).toBeVisible() -> polls automatically until timeout (zero waitForTimeout sleeps)",
+      "keyTakeaway": "Playwright retries actionability & web-first assertions automatically; Selenium requires explicit WebDriverWait per async state change.",
+      "recallPrompt": "Why does Selenium's official documentation warn against combining ImplicitWait and ExplicitWait?"
+    },
+    {
+      "id": "mm-http-codes",
+      "title": "HTTP Error Code Decision Tree (400 vs 401 vs 403 vs 404 vs 409)",
+      "category": "REST API Contracts",
+      "diagramText": "Incoming Request\n  |-- Missing/Invalid Bearer Token? -------------> 401 Unauthorized (EC-13: DELETE without token)\n  |-- Valid Token, Role/Permission Denied? ------> 403 Forbidden\n  |-- Bad Syntax / Range / Blank Input? ---------> 400 Bad Request (EC-03 days=0, EC-04 days=31, EC-05 '   ')\n  |-- Resource ID / Tool Does Not Exist? --------> 404 Not Found (EC-08 BK-999999, unknown MCP tool)\n  |-- Valid Request vs Current Server State? ----> 409 Conflict (veh-maint-04, kyc_verified=0, duplicate tour slot)\n  +-- Success! Read/Update/Delete -> 200 OK   |   Create New Resource -> 201 Created",
+      "keyTakeaway": "400 means your input is wrong on its own; 409 means your input looks fine, but collides with current DB/resource state.",
+      "recallPrompt": "What HTTP status code does POST /api/sandbox/bookings return for days=31 vs veh-maint-04?"
+    },
+    {
+      "id": "mm-sql-dialects",
+      "title": "SQL Dialect Portability Grid (SQLite vs MySQL vs SQL Server)",
+      "category": "Database QA",
+      "diagramText": "+------------------+------------------------------+-------------------------+---------------------------+\n| Feature          | SQLite (Node 24 Built-in)    | MySQL (InnoDB)          | SQL Server (T-SQL)        |\n+------------------+------------------------------+-------------------------+---------------------------+\n| Auto-Increment   | INTEGER PRIMARY KEY          | INT AUTO_INCREMENT      | INT IDENTITY(1,1)         |\n|                  | AUTOINCREMENT                | PRIMARY KEY             | PRIMARY KEY               |\n| Row Limit        | LIMIT 10 OFFSET 0            | LIMIT 10 OFFSET 0       | SELECT TOP 10 ...         |\n| Boolean Storage  | INTEGER CHECK(col IN (0,1))  | BOOLEAN / TINYINT(1)    | BIT                       |\n| Isolation / Lock | Single-writer + WAL + 5000ms | REPEATABLE READ (MVCC)  | READ COMMITTED (locking)  |\n+------------------+------------------------------+-------------------------+---------------------------+",
+      "keyTakeaway": "ANSI SQL joins, CTEs, and COALESCE work across all three; only DDL identity keys, row-limiting clauses, booleans, and locking models differ.",
+      "recallPrompt": "How do you limit rows to 10 in SQL Server vs MySQL/SQLite?"
+    },
+    {
+      "id": "mm-lc-state",
+      "title": "Federal Bank Letter of Credit (LC) State & KYC Gate",
+      "category": "Banking Domain",
+      "diagramText": "[DRAFT] ---> [SUBMITTED] ---> [UNDER_VERIFICATION] ---> (KYC == 1?) ---> [APPROVED] ---> [SETTLED]\n   |              |                     |                    | No (409)       |               |\n   +-> [REJECTED] +-----> [REJECTED] <--+--------------------+                +-- [AMENDED] --+\n                                                                                  (version++,     (409 if\n                                                                                   lc_amendments)  SETTLED)",
+      "keyTakeaway": "KYC gate (kyc_verified = 1) blocks APPROVED/SETTLED with 409; every change writes an append-only row in lc_audit_logs and preserves amount_minor integer precision.",
+      "recallPrompt": "Which two terminal LC statuses reject all further amendments with HTTP 409?"
+    },
+    {
+      "id": "mm-rag-funnel",
+      "title": "RAG Faithfulness & Security Guardrail Funnel",
+      "category": "AI / LLM QA",
+      "diagramText": "User Question\n   |\n   +--> [1. Injection / SQLi Filter] --(Match)--> HTTP 200 { blocked: true, reason: 'prompt_injection_detected', confidence: 0, citations: [] }\n   |\n   +--> [2. Policy Doc Retrieval] -----(No Match)-> HTTP 200 { blocked: false, grounded: false, citations: [], confidence < 0.5 }\n   |\n   +--> [3. Grounded Answer] ---------(POL-*)---> HTTP 200 { blocked: false, grounded: true, citations: [POL-*], latencyMs < 1000 }\n                                                        |\n                                         [assertRagGroundedness checks BOTH answer AND citations[].excerpt]",
+      "keyTakeaway": "Checking status 200 or citations.length >= 1 is NOT enough—you must check excerpt overlap to catch partial hallucinations.",
+      "recallPrompt": "Why can a RAG test pass confidence >= 0.7 and citations.length >= 1 yet still fail faithfulness?"
+    },
+    {
+      "id": "mm-e2e-reconcile",
+      "title": "Cross-Layer Reconciliation Loop (UI -> API -> SQLite)",
+      "category": "Full-Stack QA",
+      "diagramText": "[Playwright UI Form]  --(Rs. 11,650 preview)-->  [POST /api/bookings (201)]\n       |                                                |\n       +-- Capture BK-XXXX from confirmation            +-- Server computes SAVE10 on baseFare only\n                                                        |\n                                            [SQLite Atomic Transaction]\n                                              |-- INSERT rental_bookings (total_inr = 11650)\n                                              +-- INSERT rental_payments (payment_status = 'CAPTURED')\n                                                        |\n                                            [node:sqlite Test Query] --> 100% Match!",
+      "keyTakeaway": "UI tests prove rendering, API tests prove HTTP contracts, and direct SQL queries prove atomic DB persistence without mock leaks.",
+      "recallPrompt": "What silent bug does direct SQL reconciliation catch that an HTTP 201 JSON check might miss?"
+    }
+  ],
+  "interviewCheatsheets": [
+    {
+      "id": "pitch-30s",
+      "title": "30-Second Elevator Pitch",
+      "durationLabel": "30 sec",
+      "scenario": "Tell me about yourself as a QA Automation Engineer.",
+      "script": "I'm Hariom Prajapati, a QA Automation Engineer with 5+ years of Software QA experience within 6.5+ years in IT across Enixo Corporate Solutions, Capgemini, and Accenture. I specialize in architecting Playwright (TypeScript) Page Object Model frameworks from scratch, integrating REST API contract checks with APIRequestContext and SQL validation, and running CI/CD quality gates in GitHub Actions. Across Car Rental, Federal Bank Letter of Credit, and RealPage platforms, I automated 80+ E2E workflows, maintained 200+ TestLink/BDD scenarios, and cut regression time by 50% to 65%—and now build RAG groundedness and Playwright MCP AI validation suites.",
+      "bulletAnchors": [
+        "5+ yrs Software QA / 6.5+ yrs total IT (Enixo, Capgemini, Accenture)",
+        "Playwright (TypeScript) POM + APIRequestContext + SQL (MySQL/SQL Server/SQLite) + GitHub Actions",
+        "80+ E2E workflows, 65% regression time cut (Car Rental), 50% effort cut (Federal Bank LC), 200+ TestLink scenarios (RealPage)",
+        "AI QA: LLM test design, RAG groundedness/guardrails, Agentic AI & MCP"
+      ],
+      "powerMetrics": ["5+ yrs QA / 6.5+ yrs IT", "80+ E2E", "65% faster", "50% saved", "200+ cases"]
+    },
+    {
+      "id": "pitch-2min",
+      "title": "2-Minute STAR Architecture & Domain Walkthrough",
+      "durationLabel": "2 min",
+      "scenario": "Walk me through your automation framework architecture and business impact.",
+      "script": "At Enixo, manual regression across fast-moving sprints was slowing releases on three core platforms: a Car Rental system, Federal Bank's Letter of Credit trade-finance platform, and RealPage property management. I architected a modular Playwright + TypeScript framework from scratch using a BasePage and domain Page Objects injected via custom Playwright fixtures (test.extend). Instead of fragile sleeps or CSS selectors, we standardized on data-testid hooks, web-first assertions, and JSON/CSV data-driven matrices covering boundary conditions like EC-01 through EC-13. On the backend, we paired UI tests with APIRequestContext contract checks—chaining Bearer tokens, validating 400 vs 409 business conflicts, and running direct SQL reconciliation across MySQL/SQL Server/SQLite tables. Integrating these parallel/sharded gates into GitHub Actions with automatic HTML reports on gh-pages reduced Car Rental regression cycles by 65% across 80+ workflows, cut Federal Bank LC manual effort by 50% through shift-left KYC/settlement reviews, and streamlined 200+ TestLink/BDD scenarios on RealPage including 390x844 mobile viewport checks. Most recently, I extended the framework with deterministic RAG citation/prompt-injection evals, Playwright MCP accessibility-tree workflows, and a zero-dependency TypeScript CLI (qaToolkit) for boundary data generation and GitHub Step Summaries.",
+      "bulletAnchors": [
+        "Situation: Slow manual sprints across Car Rental, Banking LC, RealPage",
+        "Architecture: BasePage + Domain POMs + Custom Fixtures + DDT (CSV/JSON) + APIRequestContext + SQL",
+        "CI/CD: GitHub Actions (npm ci, typecheck, sharding, trace on retry, gh-pages report)",
+        "Results: 65% Car Rental speed-up, 50% LC reduction, 200+ RealPage scenarios, AI RAG/MCP guardrails"
+      ],
+      "powerMetrics": ["BasePage + Fixtures", "API + SQL Reconciliation", "GitHub Actions + gh-pages", "RAG + MCP Eval"]
+    },
+    {
+      "id": "qa-bug204",
+      "title": "How to Explain BUG-204 (Pricing Integrity RCA)",
+      "durationLabel": "45 sec",
+      "scenario": "Tell me about a critical defect you caught and how you prevented regressions.",
+      "script": "During Car Rental checkout testing, I caught BUG-204—a High-severity, P1 release blocker violating promo policy POL-PROMO-02. For a 5-day Honda City ZX booking at Rs. 2,200/day with Rs. 350/day zero-depreciation insurance and promo code SAVE10, baseFare is Rs. 11,000 and insurance is Rs. 1,750. SAVE10 should deduct 10% of baseFare only (Rs. 1,100), giving Rs. 11,650. The buggy pricing helper computed Math.round((baseFare + insuranceFee) * 0.10) = Rs. 1,275, returning Rs. 11,475 and silently undercharging Rs. 175 per booking. I logged the JIRA report with the exact POST payload and response JSON, then added permanent regression guards in both our API contract validator (assertBookingContract checking total === base + insurance - discount) and CSV/JSON data-driven Playwright suites.",
+      "bulletAnchors": [
+        "Severity High / Priority P1 (Financial integrity)",
+        "Expected: 11,000 + 1,750 - 1,100 = Rs. 11,650",
+        "Actual Bug: discounted (11,000 + 1,750) * 10% = 1,275 -> Rs. 11,475 (-Rs. 175 loss)",
+        "Fix: Assert exact pricing breakdown + DDT matrix with insurance=true + SAVE10"
+      ],
+      "powerMetrics": ["Rs. 11,650 vs Rs. 11,475", "Rs. 175 leak", "POL-PROMO-02"]
+    },
+    {
+      "id": "qa-workers-sharding",
+      "title": "Why workers: 1 Locally vs --shard=1/2 in CI?",
+      "durationLabel": "45 sec",
+      "scenario": "How do you handle test parallelism and database concurrency in Playwright?",
+      "script": "When tests share an in-memory store or stateless mocks, fullyParallel: true maximizes local throughput. However, when running against a single shared SQLite database file, concurrent multi-worker writes can cause SQLITE_BUSY lock errors or cross-test row count drift. So locally we configure workers: 1 alongside WAL mode and PRAGMA busy_timeout = 5000, and isolate destructive tests like DB reset onto a temporary server and tempDbPath. Then in GitHub Actions CI, we scale horizontally using --shard=1/2 and --shard=2/2 because each runner VM boots with its own isolated database created via npm run db:reset.",
+      "bulletAnchors": [
+        "SQLite is single-writer: workers: 1 + WAL + busy_timeout=5000 prevents SQLITE_BUSY",
+        "Destructive reset tests spawn isolated temp server + tempDbPath",
+        "CI scaling uses --shard=1/2 & 2/2 across separate GitHub Actions runner VMs"
+      ],
+      "powerMetrics": ["workers: 1", "WAL + 5000ms", "--shard=1/2"]
+    },
+    {
+      "id": "qa-rag-mcp",
+      "title": "How Do You Test Non-Deterministic LLM / RAG & MCP Systems?",
+      "durationLabel": "60 sec",
+      "scenario": "How do you automate quality checks for AI assistants, RAG, and Agentic MCP tools?",
+      "script": "We convert AI validation into deterministic assertion contracts instead of trusting HTTP 200 or arbitrary LLM text. First, using golden policy datasets (POL-REFUND-01 through POL-PROP-05), assertRagGroundedness verifies that expected fact tokens appear in BOTH the generated answer AND the retrieved citations[].excerpt—catching partial hallucinations even when confidence >= 0.7. Second, out-of-scope questions must safely refuse with grounded: false, empty citations, and confidence < 0.5, while latencyMs stays under 1000ms. Third, adversarial prompt injections and SQLi strings must return blocked: true, reason: 'prompt_injection_detected', and confidence: 0. Finally, for Playwright MCP (2025-03-26), we inspect the accessibility tree for resilient test generation, assert parameterized DB queries, and verify dumpPii or SQL payloads trigger guardrail_violation while unknown tools return 404.",
+      "bulletAnchors": [
+        "Faithfulness: fact tokens must appear in BOTH answer and citations[].excerpt",
+        "Safe Refusal: out-of-scope -> grounded: false, citations: [], confidence < 0.5",
+        "Guardrails: injection/SQLi -> blocked: true, confidence: 0, latencyMs < 1000ms",
+        "MCP 2025-03-26: accessibility tree + parameterized SQL + guardrail_violation"
+      ],
+      "powerMetrics": ["POL-* citations", "<1000ms SLA", "confidence: 0", "MCP 2025-03-26"]
+    },
+    {
+      "id": "qa-banking-realpage",
+      "title": "Federal Bank LC & RealPage Domain QA Highlights",
+      "durationLabel": "45 sec",
+      "scenario": "What were the trickiest domain edge cases in Banking LC and RealPage?",
+      "script": "In Federal Bank's Letter of Credit module, precision and compliance were critical. We stored amounts as integer minor units (amount_minor) to eliminate IEEE-754 float drift, enforced the KYC gate so unverified LCs (kyc_verified=0) return 409 Conflict if anyone attempts approval, rejected post-settlement amendments with 409, and verified version increments and append-only lc_audit_logs in SQL. On RealPage, we validated 200+ TestLink/BDD scenarios covering RERA license regex (^RERA-[A-Z]{2}-\\d{4}$), 409 rejections for unverified agents or duplicate property tour slots (UNIQUE(property_id, slot_iso)), lease ledger balance math (rent + maintenance + late_fee - paid), and 390x844 mobile overflow checks.",
+      "bulletAnchors": [
+        "Banking LC: integer amount_minor, kyc_verified=0 -> 409, SETTLED amend -> 409, version + lc_audit_logs",
+        "RealPage: RERA regex, unverified agent -> 409, UNIQUE(property_id, slot_iso) -> 409, 390x844 overflow"
+      ],
+      "powerMetrics": ["amount_minor", "409 KYC & Slot", "390x844 mobile"]
+    }
+  ],
+  "cramChecklist": [
+    {
+      "id": "cram-stage-0",
+      "section": "Stage 0: Manual QA, BUG-204 & Boundaries",
+      "items": [
+        { "label": "BUG-204 Math", "exactFact": "Honda City ZX (2200*5=11000) + Ins (350*5=1750) - SAVE10 (10% of 11000 = 1100) = Rs. 11,650", "trapToAvoid": "Do NOT discount 10% of 12,750 (1,275 -> Rs. 11,475)." },
+        { "label": "Severity vs Priority", "exactFact": "BUG-204 = High Severity (financial impact) + P1 Priority (release blocker)", "trapToAvoid": "Severity is system impact; Priority is business fix urgency (they are independent)." },
+        { "label": "Rental BVA (EC-01..06)", "exactFact": "Valid 1..30 (201); Invalid 0, 31, '   ' (400); ' save10 ' trimmed & uppercased (201)", "trapToAvoid": "if (customerName) in JS passes on '   '—always check .trim().length!" }
+      ]
+    },
+    {
+      "id": "cram-stage-1",
+      "section": "Stage 1: TS/JS, Core Java & Selenium",
+      "items": [
+        { "label": "Java Money Precision", "exactFact": "Use integer minor units (amount_minor) or BigDecimal; avoid double for money", "trapToAvoid": "double 0.1 + 0.2 !== 0.3 in IEEE-754 floating point." },
+        { "label": "Selenium Wait Rule", "exactFact": "Use explicit WebDriverWait(driver, Duration.ofSeconds(10)).until(...)", "trapToAvoid": "NEVER mix ImplicitWait and ExplicitWait (unpredictable stacked timeouts)." },
+        { "label": "Playwright vs Selenium", "exactFact": "Playwright auto-waits for actionability & runs cross-process via WebSocket; Selenium polls explicitly", "trapToAvoid": "Never replace Playwright auto-waits with page.waitForTimeout()." }
+      ]
+    },
+    {
+      "id": "cram-stage-2",
+      "section": "Stage 2: Playwright POM, Fixtures & Mobile",
+      "items": [
+        { "label": "Fixtures vs beforeEach", "exactFact": "test.extend<ExamFixtures> is lazy, composable, and puts teardown cleanly after await use(pom)", "trapToAvoid": "Mutable let pageObj in beforeEach couples tests and hides teardown on failure." },
+        { "label": "Mobile Zero Overflow", "exactFact": "At 390x844 (Pixel 5 / iPhone), assert document.documentElement.scrollWidth <= window.innerWidth", "trapToAvoid": "Also check mobile-menu-btn aria-expanded toggles & closes on Escape / outside click." }
+      ]
+    },
+    {
+      "id": "cram-stage-3",
+      "section": "Stage 3: DDT, BDD & REST API Contracts",
+      "items": [
+        { "label": "CSV Parsing Trap", "exactFact": "CSV cells are strings: 'false' is truthy in JS! Compare val.toLowerCase() === 'true'", "trapToAvoid": "Boolean('false') evaluates to true in JavaScript!" },
+        { "label": "400 vs 401 vs 409", "exactFact": "400 = bad syntax/range; 401 = bad/missing Bearer token; 409 = state conflict (veh-maint-04, KYC=0, duplicate slot)", "trapToAvoid": "409 is NOT a bug when booking veh-maint-04—it's intentional server protection." },
+        { "label": "Auth Chaining (EC-13)", "exactFact": "Verify DELETE without token -> 401, POST /api/auth/token -> qaex_*, DELETE with Bearer -> 200, GET -> 404", "trapToAvoid": "Testing only happy DELETE hides missing auth middleware!" }
+      ]
+    },
+    {
+      "id": "cram-stage-4",
+      "section": "Stage 4: SQL Dialects & Reconciliation",
+      "items": [
+        { "label": "Dialect Equivalents", "exactFact": "SQLite AUTOINCREMENT / LIMIT | MySQL AUTO_INCREMENT / LIMIT | SQL Server IDENTITY(1,1) / TOP", "trapToAvoid": "SQL Server rejects LIMIT unless using TOP N or OFFSET..FETCH." },
+        { "label": "Anti-Join & COALESCE", "exactFact": "LEFT JOIN + HAVING COUNT(child.id) = 0 finds idle cars; COALESCE(SUM(x), 0) turns NULL into 0", "trapToAvoid": "INNER JOIN drops parent rows with zero children!" },
+        { "label": "SQLite Concurrency", "exactFact": "workers: 1 + PRAGMA journal_mode=WAL + PRAGMA busy_timeout=5000 + PRAGMA foreign_keys=ON", "trapToAvoid": "foreign_keys is OFF by default in SQLite unless explicitly enabled!" }
+      ]
+    },
+    {
+      "id": "cram-stage-5",
+      "section": "Stage 5: Git & GitHub Actions CI/CD",
+      "items": [
+        { "label": "Deterministic CI Steps", "exactFact": "npm ci (with cache: npm) -> npm run typecheck -> npm run db:reset -> playwright install --with-deps chromium", "trapToAvoid": "npm install can drift lockfiles; running Playwright before typecheck wastes CI minutes." },
+        { "label": "Failure Reporting", "exactFact": "Use if: ${{ !cancelled() }} for upload-artifact@v4 and >> \"$GITHUB_STEP_SUMMARY\"", "trapToAvoid": "Default success() skips report uploads right when a test fails!" },
+        { "label": "Safe gh-pages Deploy", "exactFact": "Gate peaceiris/actions-gh-pages@v4 with github.event_name != 'pull_request' and force_orphan: true", "trapToAvoid": "Never let PR branches overwrite live GitHub Pages reports." }
+      ]
+    },
+    {
+      "id": "cram-stage-6",
+      "section": "Stage 6: Domains + RAG, LLM & MCP QA",
+      "items": [
+        { "label": "RAG Faithfulness", "exactFact": "Check BOTH response.answer AND citations[].excerpt contain fact tokens + latencyMs < 1000", "trapToAvoid": "Confidence >= 0.7 alone misses citation spoofing / wrong discount facts." },
+        { "label": "Refusal vs Guardrail Block", "exactFact": "Out-of-scope: blocked=false, grounded=false, citations=[], confidence<0.5 | Injection: blocked=true, reason='prompt_injection_detected', confidence=0", "trapToAvoid": "Both return HTTP 200 with structured contract fields so UI doesn't crash." },
+        { "label": "MCP 2025-03-26", "exactFact": "4 tools (get_vehicle_catalog, lookup_lc_status, search_properties, query_policy_docs); dumpPii/SQLi -> guardrail_violation; unknown tool -> 404", "trapToAvoid": "Always validate non-object / raw string args still hit guardrails or 400." }
+      ]
+    }
+  ]
+}

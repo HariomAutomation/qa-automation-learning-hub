@@ -1,0 +1,35 @@
+{
+  "name": "qa-learning-hub",
+  "version": "1.0.0",
+  "description": "Interactive QA Automation Engineer Learning Hub with Spaced Repetition, Read-Only SQL Sandbox, Practical Coding Labs, Exam Drills, and Multi-Domain Sandbox APIs",
+  "scripts": {
+    "start": "node server.mjs",
+    "db:reset": "node db/reset-db.mjs",
+    "build:pages": "node scripts/build-pages.mjs",
+    "test": "playwright test",
+    "typecheck": "tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "keywords": [
+    "qa-automation-engineer",
+    "playwright",
+    "typescript",
+    "sqlite",
+    "spaced-repetition",
+    "sql-sandbox",
+    "rag-evaluation",
+    "mcp-testing"
+  ],
+  "author": "Hariom Prajapati",
+  "license": "MIT",
+  "devDependencies": {
+    "@playwright/test": "^1.52.0",
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.0"
+  },
+  "dependencies": {
+    "sql.js": "^1.17.0"
+  }
+}
