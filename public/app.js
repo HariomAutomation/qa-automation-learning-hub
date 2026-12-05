@@ -2201,28 +2201,36 @@ function isCardDue(cardId, mapOverride) {
 
 async function detectRuntimeMode() {
   const pill = document.getElementById('runtime-mode-pill');
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 1200);
-  try {
-    const resp = await fetch('./api/health', {
-      headers: { Accept: 'application/json' },
-      signal: controller.signal
-    });
-    if (resp.ok) {
-      const data = await resp.json();
-      if (data && data.ok && data.dbReady) {
-        state.runtimeMode = 'server';
-        if (pill) {
-          pill.className = 'pill pill-emerald';
-          pill.textContent = 'Node + SQLite Server';
+  const host = String(window.location.hostname || '').toLowerCase();
+  const isStaticHost =
+    host === 'github.io' ||
+    host.endsWith('.github.io') ||
+    window.location.protocol === 'file:';
+
+  if (!isStaticHost) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 1200);
+    try {
+      const resp = await fetch('./api/health', {
+        headers: { Accept: 'application/json' },
+        signal: controller.signal
+      });
+      if (resp.ok) {
+        const data = await resp.json();
+        if (data && data.ok && data.dbReady) {
+          state.runtimeMode = 'server';
+          if (pill) {
+            pill.className = 'pill pill-emerald';
+            pill.textContent = 'Node + SQLite Server';
+          }
+          return 'server';
         }
-        return 'server';
       }
+    } catch {
+      // Static host or unreachable backend -> activate browser engine
+    } finally {
+      clearTimeout(timer);
     }
-  } catch {
-    // Static host or unreachable backend -> activate browser engine
-  } finally {
-    clearTimeout(timer);
   }
 
   state.runtimeMode = 'browser';
