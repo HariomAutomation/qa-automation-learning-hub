@@ -4,7 +4,7 @@
     "stageId": "stage-0",
     "title": "QA Automation Engineer Foundations: SDLC, STLC & Testing Types",
     "level": "Beginner",
-    "summary": "Understand how a QA Automation Engineer drives quality across the full Software Development Life Cycle (SDLC) and Software Testing Life Cycle (STLC), distinguishing Smoke, Sanity, Regression, and End-to-End (E2E) testing using real benchmarks from Hariom Prajapati's 5+ years of QA (within 6.5+ years IT) across Enixo, Capgemini, and Accenture.",
+    "summary": "Understand how a QA Automation Engineer drives quality across the full Software Development Life Cycle (SDLC) and Software Testing Life Cycle (STLC), distinguishing Smoke, Sanity, Regression, and End-to-End (E2E) testing using real benchmarks from Hariom Prajapati's 5+ years of QA (within 6.5+ years IT) across Newgen Technomate, Capgemini, and Accenture.",
     "keyConcepts": [
       "SDLC covers end-to-end software delivery (Requirements -> Design -> Build -> Test -> Deploy -> Maintain); STLC governs testing inside SDLC (Requirement Analysis -> Planning -> Test Design -> Environment Setup -> Execution -> Closure).",
       "Smoke Testing is a wide, shallow build-health gate (e.g., GET /api/health returns 200 and 4 vehicle cards load) answering 'Is this build testable?'",
@@ -36,7 +36,7 @@
         "why": "Interviewers look for clear distinction between wide stability checks and focused fix validation."
       }
     ],
-    "interviewElevatorPitch": "Across my 5+ years in Software QA within 6.5+ years in IT at Enixo, Capgemini, and Accenture, I pair fast Smoke gates on every build with automated Playwright E2E regression suites—cutting Car Rental regression time across 80+ workflows by 65%."
+    "interviewElevatorPitch": "Across my 5+ years in Software QA within 6.5+ years in IT at Newgen Technomate, Capgemini, and Accenture, I pair fast Smoke gates on every build with automated Playwright E2E regression suites—cutting Car Rental regression time across 80+ workflows by 65%."
   },
   {
     "id": "lesson-0-2",

@@ -39,7 +39,7 @@
     "stageId": "stage-0",
     "level": "Beginner",
     "category": "Shift-Left & Agile QA",
-    "question": "How did Shift-Left requirement analysis and risk-based automation planning impact the Federal Bank Letter of Credit (LC) project at Enixo?",
+    "question": "How did Shift-Left requirement analysis and risk-based automation planning impact the Federal Bank Letter of Credit (LC) project at Newgen Technomate?",
     "options": [
       "Eliminated the need for backend SQL checks",
       "Replaced TypeScript interfaces with untyped JavaScript objects",
