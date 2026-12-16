@@ -167,10 +167,10 @@
       "title": "30-Second Elevator Pitch",
       "durationLabel": "30 sec",
       "scenario": "Tell me about yourself as a QA Automation Engineer.",
-      "script": "I'm Hariom Prajapati, a QA Automation Engineer with 5+ years of relevant Software QA experience within 7+ years total IT across Newgen Technomate, Capgemini (Salesforce QA), and Accenture, holding Salesforce PD1 and Omnistudio Developer certifications. I specialize in architecting Playwright (TypeScript) Page Object Model frameworks from scratch, Python scripting, REST API contract checks with APIRequestContext and SQL/SOQL validation, and CI/CD quality gates in GitHub Actions and Jenkins using AWS and Docker. Across Car Rental, Federal Bank Letter of Credit, and RealPage platforms, I automated 80+ E2E workflows, maintained 200+ TestLink/BDD scenarios, and cut regression time by 50% to 65%.",
+      "script": "I'm Hariom Prajapati, a QA Automation Engineer with 5+ years of relevant Software QA experience within 7+ years total IT across Newgen Technomate, Capgemini (Salesforce QA), and Accenture, holding Salesforce PD1 and Omnistudio Developer certifications. I specialize in architecting Playwright (TypeScript) Page Object Model frameworks from scratch, Python scripting, REST API contract checks with APIRequestContext and SQL/SOQL validation, and CI/CD quality gates in GitHub Actions and Jenkins using Docker. Across Car Rental, Federal Bank Letter of Credit, and RealPage platforms, I automated 80+ E2E workflows, maintained 200+ TestLink/BDD scenarios, and cut regression time by 50% to 65%.",
       "bulletAnchors": [
         "5+ yrs relevant Software QA / 7+ yrs total IT (Newgen Technomate, Capgemini Salesforce QA, Accenture; PD1 & Omnistudio)",
-        "Playwright (TypeScript) + Python + APIRequestContext + SQL/SOQL + AWS & Docker + GitHub Actions & Jenkins",
+        "Playwright (TypeScript) + Python + APIRequestContext + SQL/SOQL + Docker + GitHub Actions & Jenkins",
         "80+ E2E workflows, 65% regression time cut (Car Rental), 50% effort cut (Federal Bank LC), 200+ TestLink scenarios (RealPage)",
         "LLM-assisted QA: test ideation, synthetic boundary data & guardrail checks"
       ],
